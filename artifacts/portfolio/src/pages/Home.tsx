@@ -1,22 +1,23 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { Marquee } from "@/components/Marquee";
 import { About } from "@/components/About";
+import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
-import { VideoPlayer } from "@/components/VideoPlayer";
-import { Gallery } from "@/components/Gallery";
+import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="relative bg-background min-h-screen">
-      <div className="bg-noise" />
+    <main className="relative bg-white min-h-screen">
       <Navbar />
       <Hero />
+      <Marquee />
       <About />
+      <Services />
       <Projects />
-      <VideoPlayer />
-      <Gallery />
+      <Testimonials />
       <Contact />
       <Footer />
     </main>

@@ -1,94 +1,89 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-
-type Category = "All" | "Graphic Design" | "Video Edits" | "Drone Footage" | "Vibe Coded";
+import { motion } from "framer-motion";
 
 const PROJECTS = [
-  { id: 1, title: "Neon Genesis", category: "Graphic Design", img: "project-1.png" },
-  { id: 2, title: "Midnight Flight", category: "Drone Footage", img: "project-2.png" },
-  { id: 3, title: "Ethereal Echoes", category: "Vibe Coded", img: "project-3.png" },
-  { id: 4, title: "Noir Fashion", category: "Video Edits", img: "project-4.png" },
-  { id: 5, title: "Brutal Interface", category: "Graphic Design", img: "project-5.png" },
-  { id: 6, title: "Shadow Gradients", category: "Vibe Coded", img: "project-6.png" },
+  {
+    id: 1,
+    title: "Formula Vintage",
+    year: "2024",
+    desc: "Crafted a design that honors the rich heritage of classic cars.",
+    tags: ["Landing Page", "Mobile App", "Redesign"],
+    img: "project-1.png",
+  },
+  {
+    id: 2,
+    title: "Sprey Zest",
+    year: "2024",
+    desc: "Playful, bold approach to packaging and branding.",
+    tags: ["Website Design", "Branding"],
+    img: "project-2.png",
+  },
+  {
+    id: 3,
+    title: "Super Pro",
+    year: "2020",
+    desc: "Redefined what it means to be a professional.",
+    tags: ["Desktop App", "Mobile App"],
+    img: "project-3.png",
+  },
+  {
+    id: 4,
+    title: "Architech Buildings",
+    year: "2024",
+    desc: "Redefined the concept of modern living.",
+    tags: ["Mobile App", "Branding", "Website Design"],
+    img: "project-4.png",
+  },
 ];
 
-const CATEGORIES: Category[] = ["All", "Graphic Design", "Video Edits", "Drone Footage", "Vibe Coded"];
-
 export function Projects() {
-  const [activeCategory, setActiveCategory] = useState<Category>("All");
-
-  const filteredProjects = PROJECTS.filter(
-    (p) => activeCategory === "All" || p.category === activeCategory
-  );
-
   return (
-    <section id="work" className="py-32 px-6 md:px-12 bg-background">
+    <section id="projects" className="py-24 px-6 md:px-12 bg-white relative z-10">
       <div className="max-w-7xl mx-auto">
-        
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-7xl font-display uppercase"
-          >
-            Selected <br/><span className="italic text-muted-foreground">Works</span>
-          </motion.h2>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap gap-4"
-          >
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`text-sm tracking-widest uppercase transition-all duration-300 pb-1 border-b-2 ${
-                  activeCategory === cat 
-                    ? "border-white text-white" 
-                    : "border-transparent text-muted-foreground hover:text-white/80"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </motion.div>
+        <div className="border-t border-border pt-8 mb-16">
+          <p className="font-mono text-sm text-black uppercase tracking-widest">
+            // Projects
+          </p>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5 }}
-                className="group relative aspect-[4/5] overflow-hidden rounded-xl cursor-pointer bg-card"
-              >
-                <img 
+        <div className="flex flex-col gap-24">
+          {PROJECTS.map((project, idx) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="flex flex-col lg:flex-row gap-12 items-center group cursor-pointer"
+            >
+              <div className="w-full lg:w-7/12 overflow-hidden bg-[#f5f5f5] aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3]">
+                <img
                   src={`${import.meta.env.BASE_URL}images/${project.img}`}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
-                  <span className="text-xs uppercase tracking-[0.2em] text-white/70 mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100">
-                    {project.category}
-                  </span>
-                  <h3 className="text-3xl font-display text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    {project.title}
-                  </h3>
+              </div>
+              <div className="w-full lg:w-5/12 flex flex-col justify-center">
+                <span className="font-mono text-sm text-muted-foreground mb-4">({project.year})</span>
+                <h3 className="text-4xl md:text-5xl font-display font-bold text-black mb-6 group-hover:text-primary transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-lg text-muted-foreground font-sans mb-8">
+                  {project.desc}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-4 py-2 bg-black text-white text-xs font-mono uppercase tracking-wider"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

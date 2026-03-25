@@ -4,7 +4,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight, Instagram, Twitter, Youtube, PaintBucket } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -39,10 +38,8 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 px-6 md:px-12 bg-card relative overflow-hidden border-t border-white/5">
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-      
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 relative z-10">
+    <section id="contact" className="py-24 px-6 md:px-12 bg-white relative border-t border-border">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
         
         <motion.div 
           initial={{ opacity: 0, x: -30 }}
@@ -50,29 +47,29 @@ export function Contact() {
           viewport={{ once: true }}
           className="w-full lg:w-5/12"
         >
-          <h2 className="text-5xl md:text-7xl font-display mb-6">
-            LET'S <br/><span className="italic text-muted-foreground">CREATE</span>
+          <div className="border-t border-border pt-8 mb-12">
+            <p className="font-mono text-sm text-black uppercase tracking-widest">
+              // Contact
+            </p>
+          </div>
+          
+          <h2 className="text-4xl md:text-6xl font-display font-bold text-black mb-8">
+            Let's work together.
           </h2>
-          <p className="text-lg text-muted-foreground font-light mb-12">
-            Open for collaborations, commissions, and creative inquiries. Drop a message and let's build something exceptional.
+          <p className="text-lg text-muted-foreground font-sans mb-12">
+            I'm currently available for new projects. Let's discuss how we can build something great together.
           </p>
 
           <div className="space-y-6">
             <div>
-              <h4 className="text-sm font-sans tracking-widest uppercase text-white/50 mb-2">Email</h4>
-              <a href="mailto:hello@kaelen.studio" className="text-xl text-white hover:text-primary transition-colors">hello@kaelen.studio</a>
+              <h4 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">Email</h4>
+              <a href="mailto:hello@alexdesign.com" className="text-xl font-medium text-black hover:text-primary transition-colors">
+                hello@alexdesign.com
+              </a>
             </div>
             <div>
-              <h4 className="text-sm font-sans tracking-widest uppercase text-white/50 mb-2">Location</h4>
-              <p className="text-xl text-white">Los Angeles, CA / Worldwide</p>
-            </div>
-            
-            <div className="pt-8 flex gap-6">
-              {[Instagram, Twitter, Youtube, PaintBucket].map((Icon, i) => (
-                <a key={i} href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300">
-                  <Icon size={20} />
-                </a>
-              ))}
+              <h4 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">Location</h4>
+              <p className="text-xl font-medium text-black">New York, NY</p>
             </div>
           </div>
         </motion.div>
@@ -81,65 +78,67 @@ export function Contact() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="w-full lg:w-7/12 bg-background p-8 md:p-12 rounded-2xl border border-white/5 shadow-2xl"
+          className="w-full lg:w-7/12"
         >
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-2">
-                <label className="text-xs uppercase tracking-widest text-white/50">Name</label>
-                <input 
-                  {...register("name")}
-                  className="w-full bg-transparent border-b border-white/20 pb-4 text-white focus:outline-none focus:border-white transition-colors rounded-none"
-                  placeholder="John Doe"
-                />
-                {errors.name && <span className="text-red-400 text-xs">{errors.name.message}</span>}
+          <div className="bg-[#f9f9f9] p-8 md:p-12">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-2">
+                  <label className="text-xs uppercase font-mono tracking-widest text-black">Name</label>
+                  <input 
+                    {...register("name")}
+                    className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors rounded-none placeholder:text-muted-foreground"
+                    placeholder="John Doe"
+                  />
+                  {errors.name && <span className="text-red-500 text-xs">{errors.name.message}</span>}
+                </div>
+                
+                <div className="space-y-2">
+                  <label className="text-xs uppercase font-mono tracking-widest text-black">Email</label>
+                  <input 
+                    {...register("email")}
+                    className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors rounded-none placeholder:text-muted-foreground"
+                    placeholder="john@example.com"
+                  />
+                  {errors.email && <span className="text-red-500 text-xs">{errors.email.message}</span>}
+                </div>
               </div>
-              
-              <div className="space-y-2">
-                <label className="text-xs uppercase tracking-widest text-white/50">Email</label>
-                <input 
-                  {...register("email")}
-                  className="w-full bg-transparent border-b border-white/20 pb-4 text-white focus:outline-none focus:border-white transition-colors rounded-none"
-                  placeholder="john@example.com"
-                />
-                {errors.email && <span className="text-red-400 text-xs">{errors.email.message}</span>}
-              </div>
-            </div>
 
-            <div className="space-y-2">
-              <label className="text-xs uppercase tracking-widest text-white/50">Subject</label>
-              <select 
-                {...register("subject")}
-                className="w-full bg-transparent border-b border-white/20 pb-4 text-white focus:outline-none focus:border-white transition-colors rounded-none appearance-none"
+              <div className="space-y-2">
+                <label className="text-xs uppercase font-mono tracking-widest text-black">Subject</label>
+                <select 
+                  {...register("subject")}
+                  className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors rounded-none appearance-none cursor-pointer"
+                >
+                  <option value="" disabled>Select a subject</option>
+                  <option value="website">Website Design</option>
+                  <option value="branding">Branding</option>
+                  <option value="app">Application Design</option>
+                  <option value="other">Other</option>
+                </select>
+                {errors.subject && <span className="text-red-500 text-xs">{errors.subject.message}</span>}
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs uppercase font-mono tracking-widest text-black">Message</label>
+                <textarea 
+                  {...register("message")}
+                  rows={4}
+                  className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors resize-none rounded-none placeholder:text-muted-foreground"
+                  placeholder="Tell me about your project..."
+                />
+                {errors.message && <span className="text-red-500 text-xs">{errors.message.message}</span>}
+              </div>
+
+              <button 
+                type="submit" 
+                disabled={isSubmitting}
+                className="w-full py-5 bg-black text-white font-mono font-bold tracking-widest uppercase flex items-center justify-center hover:bg-primary transition-colors disabled:opacity-50"
               >
-                <option value="" disabled className="bg-card">Select a subject</option>
-                <option value="collaboration" className="bg-card">Collaboration</option>
-                <option value="commission" className="bg-card">Commission</option>
-                <option value="general" className="bg-card">General Inquiry</option>
-              </select>
-              {errors.subject && <span className="text-red-400 text-xs">{errors.subject.message}</span>}
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-xs uppercase tracking-widest text-white/50">Message</label>
-              <textarea 
-                {...register("message")}
-                rows={4}
-                className="w-full bg-transparent border-b border-white/20 pb-4 text-white focus:outline-none focus:border-white transition-colors resize-none rounded-none"
-                placeholder="Tell me about your project..."
-              />
-              {errors.message && <span className="text-red-400 text-xs">{errors.message.message}</span>}
-            </div>
-
-            <button 
-              type="submit" 
-              disabled={isSubmitting}
-              className="w-full py-5 bg-white text-black font-sans font-bold tracking-widest uppercase flex items-center justify-center gap-4 hover:bg-white/90 transition-colors disabled:opacity-50"
-            >
-              {isSubmitting ? "Sending..." : "Send Message"}
-              {!isSubmitting && <ArrowRight size={20} />}
-            </button>
-          </form>
+                {isSubmitting ? "Sending..." : "Submit"}
+              </button>
+            </form>
+          </div>
         </motion.div>
 
       </div>

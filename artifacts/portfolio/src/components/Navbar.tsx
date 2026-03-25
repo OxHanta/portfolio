@@ -3,23 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   const navLinks = [
-    { name: "Work", href: "#work" },
     { name: "About", href: "#about" },
-    { name: "Reel", href: "#reel" },
-    { name: "Gallery", href: "#gallery" },
-    { name: "Contact", href: "#contact" },
+    { name: "Projects", href: "#projects" },
   ];
 
   return (
@@ -27,36 +15,44 @@ export function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 border-b border-white/0 ${
-          scrolled ? "bg-background/80 backdrop-blur-md border-white/5 py-4" : "bg-transparent py-6"
-        }`}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-border py-4"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-          <a href="#" className="text-2xl font-display font-bold tracking-widest text-white uppercase relative group">
-            Kaelen
-            <span className="absolute -bottom-1 left-0 w-0 h-px bg-white transition-all duration-300 group-hover:w-full"></span>
-          </a>
+          <div className="flex-1">
+            <a href="#" className="font-mono text-xs uppercase tracking-wider text-black hover:text-primary transition-colors">
+              © Alex Design & Strategy
+            </a>
+          </div>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex gap-8">
+          <div className="hidden md:flex flex-1 justify-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-sans text-muted-foreground hover:text-white transition-colors duration-300 uppercase tracking-widest"
+                className="text-sm font-sans font-medium text-black hover:text-primary transition-colors duration-300"
               >
                 {link.name}
               </a>
             ))}
           </div>
 
+          <div className="hidden md:flex flex-1 justify-end">
+            <a
+              href="#contact"
+              className="text-sm font-sans font-medium text-black hover:text-primary transition-colors duration-300"
+            >
+              Contact
+            </a>
+          </div>
+
           {/* Mobile Toggle */}
           <button
-            className="md:hidden text-white"
+            className="md:hidden text-black hover:text-primary transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </motion.nav>
@@ -65,17 +61,17 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-30 bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8 md:hidden"
           >
-            {navLinks.map((link) => (
+            {[...navLinks, { name: "Contact", href: "#contact" }].map((link) => (
               <motion.a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-3xl font-display text-white hover:text-muted-foreground transition-colors"
+                className="text-4xl font-display font-bold text-black hover:text-primary transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
               >
