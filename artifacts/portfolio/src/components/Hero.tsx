@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Linkedin, Twitter, Instagram } from "lucide-react";
 
 export function Hero() {
   return (
@@ -15,33 +14,6 @@ export function Hero() {
         {/* Bottom gradient for text readability */}
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
       </div>
-
-      {/* Social links — bottom left, with text labels */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="absolute bottom-8 left-6 md:left-10 z-20 flex flex-col gap-3"
-      >
-        {[
-          { icon: Linkedin, label: "Linkedin", href: "https://linkedin.com" },
-          { icon: Twitter, label: "Twitter", href: "https://twitter.com" },
-          { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
-        ].map(({ icon: Icon, label, href }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2.5 text-white hover:text-primary transition-colors group"
-          >
-            <Icon size={15} strokeWidth={1.5} />
-            <span className="font-['DM_Mono'] text-[11px] uppercase tracking-widest">
-              {label}
-            </span>
-          </a>
-        ))}
-      </motion.div>
 
       {/* Title — bottom right */}
       <motion.div
