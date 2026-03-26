@@ -24,9 +24,7 @@ export function Navbar() {
             <a
               href="#"
               className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-white hover:opacity-60 transition-opacity"
-            >
-              © Alex Design &amp; Strategy
-            </a>
+            >© 0xHanta</a>
           </div>
 
           {/* Desktop Nav */}
@@ -60,7 +58,6 @@ export function Navbar() {
           </button>
         </div>
       </motion.nav>
-
       {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
