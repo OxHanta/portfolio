@@ -58,16 +58,16 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Row 2 — tagline + I Build */}
-        <div className="flex items-end justify-center gap-6 md:gap-10 mt-3 flex-wrap">
-          <p
-            style={{ fontFamily: "'Chivo Mono', monospace" }}
-            className="text-xs md:text-sm text-white/50 leading-snug text-right italic"
-          >
-            bringing ideas to life
-            <br />
-            across every medium
-          </p>
+        {/* Tagline — centered, Google Sans (Nunito) */}
+        <p
+          style={{ fontFamily: "'Nunito', sans-serif" }}
+          className="text-sm md:text-base text-white/50 leading-snug text-center mt-3 font-normal"
+        >
+          bringing ideas to life across every medium
+        </p>
+
+        {/* Row 2 — I Build */}
+        <div className="flex items-end justify-center mt-1">
           <span
             style={{ fontFamily: "'Chivo Mono', monospace" }}
             className="text-5xl md:text-7xl xl:text-8xl text-white font-black leading-none tracking-tight"
