@@ -10,7 +10,7 @@ export function Hero() {
         <img
           src={`${import.meta.env.BASE_URL}images/profile.png`}
           alt="Portrait"
-          className="w-full h-full object-cover grayscale"
+          className="w-full h-full object-cover"
         />
         {/* Bottom gradient for text readability */}
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
