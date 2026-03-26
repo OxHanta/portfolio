@@ -30,47 +30,47 @@ export function Hero() {
         }}
       />
 
-      {/* Main content */}
-      <div className="relative z-10 text-center select-none px-6">
+      {/* Main content — contained block, centered on page */}
+      <div className="relative z-10 select-none px-6 w-full max-w-3xl mx-auto">
 
         {/* Row 1 — Hello, I'm Malik* */}
-        <div className="flex items-baseline justify-center flex-wrap gap-x-4 gap-y-1">
+        <div className="flex items-baseline flex-wrap gap-x-3 gap-y-0">
           <span
             style={{ fontFamily: "'Antic', sans-serif" }}
-            className="text-5xl md:text-7xl xl:text-8xl text-white leading-none"
+            className="text-5xl md:text-6xl xl:text-7xl text-white leading-none"
           >
             Hello,
           </span>
 
           <span
             style={{ fontFamily: "'Gluten', cursive" }}
-            className="relative text-5xl md:text-7xl xl:text-8xl text-white font-black leading-none cursor-default"
+            className="relative text-4xl md:text-5xl xl:text-6xl text-white font-black leading-none cursor-default"
             onMouseEnter={() => setMalikHovered(true)}
             onMouseLeave={() => setMalikHovered(false)}
           >
             I'm Malik
             <sup
               style={{ fontFamily: "'Gluten', cursive" }}
-              className="text-[#B8752A] text-2xl md:text-4xl font-black align-super ml-0.5"
+              className="text-[#B8752A] text-xl md:text-2xl font-black align-super ml-0.5"
             >
               *
             </sup>
           </span>
         </div>
 
-        {/* Tagline — centered, Google Sans (Nunito) */}
-        <p
-          style={{ fontFamily: "'Nunito', sans-serif" }}
-          className="text-sm md:text-base text-white/50 leading-snug text-center mt-3 font-normal"
-        >
-          bringing ideas to life across every medium
-        </p>
-
-        {/* Row 2 — I Build */}
-        <div className="flex items-end justify-center mt-1">
+        {/* Row 2 — tagline left + I Build right, side by side */}
+        <div className="flex items-end gap-4 mt-1">
+          <p
+            style={{ fontFamily: "'Nunito', sans-serif" }}
+            className="text-xs md:text-sm text-white/50 leading-snug font-normal shrink-0"
+          >
+            bringing ideas to life
+            <br />
+            across every medium
+          </p>
           <span
             style={{ fontFamily: "'Chivo Mono', monospace" }}
-            className="text-5xl md:text-7xl xl:text-8xl text-white font-black leading-none tracking-tight"
+            className="text-4xl md:text-5xl xl:text-6xl text-white font-black leading-none tracking-tight"
           >
             I&nbsp;&nbsp;Build
           </span>
