@@ -3,12 +3,22 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.85);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navLinks = [
     { name: "About", href: "#about" },
     { name: "Projects", href: "#projects" },
   ];
+
+  const textColor = scrolled ? "text-black" : "text-white";
+  const hoverColor = "hover:text-primary";
 
   return (
     <>
@@ -16,22 +26,27 @@ export function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-border py-4"
+        className={`fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300 ${
+          scrolled ? "bg-white border-b border-[#e5e5e5]" : "bg-transparent"
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 flex justify-between items-center">
           <div className="flex-1">
-            <a href="#" className="font-mono text-xs uppercase tracking-wider text-black hover:text-primary transition-colors">
-              © Alex Design & Strategy
+            <a
+              href="#"
+              className={`font-['DM_Mono'] text-[11px] uppercase tracking-widest transition-colors duration-300 ${textColor} ${hoverColor}`}
+            >
+              © Alex Design &amp; Strategy
             </a>
           </div>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex flex-1 justify-center gap-8">
+          <div className="hidden md:flex flex-1 justify-center gap-10">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-sans font-medium text-black hover:text-primary transition-colors duration-300"
+                className={`font-['DM_Mono'] text-[11px] uppercase tracking-widest transition-colors duration-300 ${textColor} ${hoverColor}`}
               >
                 {link.name}
               </a>
@@ -41,7 +56,7 @@ export function Navbar() {
           <div className="hidden md:flex flex-1 justify-end">
             <a
               href="#contact"
-              className="text-sm font-sans font-medium text-black hover:text-primary transition-colors duration-300"
+              className={`font-['DM_Mono'] text-[11px] uppercase tracking-widest transition-colors duration-300 ${textColor} ${hoverColor}`}
             >
               Contact
             </a>
@@ -49,10 +64,10 @@ export function Navbar() {
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden text-black hover:text-primary transition-colors"
+            className={`md:hidden transition-colors duration-300 ${textColor} ${hoverColor}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </motion.nav>
@@ -71,7 +86,7 @@ export function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-4xl font-display font-bold text-black hover:text-primary transition-colors"
+                className="font-['Inter_Tight'] text-4xl font-bold text-black hover:text-primary transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
               >
