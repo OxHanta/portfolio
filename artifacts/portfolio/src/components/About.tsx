@@ -34,7 +34,7 @@ export function About() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end end"],
+    offset: ["center end", "end 0.2"],
   });
 
   const words = SENTENCE.split(" ");
