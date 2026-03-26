@@ -16,23 +16,6 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
       </div>
 
-      {/* Top nav overlay */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-6 md:px-10 h-14 bg-transparent"
-      >
-        <span className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70">
-          © Alex Design &amp; Strategy
-        </span>
-        <div className="hidden md:flex items-center gap-12">
-          <a href="#projects" className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70 hover:text-black transition-colors">Projects</a>
-          <a href="#about" className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70 hover:text-black transition-colors">About</a>
-        </div>
-        <a href="#contact" className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70 hover:text-black transition-colors hidden md:block">Contact</a>
-      </motion.div>
-
       {/* Social links — bottom left, with text labels */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
