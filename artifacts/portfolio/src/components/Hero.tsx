@@ -68,7 +68,7 @@ export function Hero() {
         className="absolute bottom-8 right-6 md:right-10 z-20 text-right"
       >
         <h2 className="font-['Inter_Tight'] font-bold text-white text-2xl md:text-4xl leading-tight">
-          <span className="font-['DM_Mono'] text-base md:text-lg font-normal text-white/70">//</span> Graphic Designer
+          <span className="font-['DM_Mono'] text-base md:text-lg font-bold text-white">//</span> Graphic Designer
           <br />
           Drone Pilot
           <br />
