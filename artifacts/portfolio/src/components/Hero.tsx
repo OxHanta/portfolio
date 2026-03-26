@@ -1,76 +1,82 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Twitter, Linkedin, Instagram } from "lucide-react";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import { Linkedin, Twitter, Instagram } from "lucide-react";
 
 export function Hero() {
-  const ref = useRef(null);
-  const { scrollY } = useScroll();
-  
-  // Create a parallax effect for the frame, but background stays static
-  const yFrame = useTransform(scrollY, [0, 1000], [0, 100]);
-
   return (
-    <section ref={ref} className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-white pt-20">
-      {/* Background massive text */}
-      <div className="absolute inset-0 flex items-center justify-center z-0 overflow-hidden pointer-events-none">
-        <h1 className="text-[15vw] md:text-[22vw] font-display font-black text-black whitespace-nowrap opacity-10 leading-none">
-          ALEX GRAHAM
-        </h1>
+    <section className="relative w-full h-screen overflow-hidden bg-[#e8e8e8]">
+
+      {/* Full-bleed photo */}
+      <div className="absolute inset-0">
+        <img
+          src={`${import.meta.env.BASE_URL}images/profile.png`}
+          alt="Portrait"
+          className="w-full h-full object-cover grayscale"
+        />
+        {/* Bottom gradient for text readability */}
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
       </div>
 
-      {/* Foreground Browser Frame */}
-      <motion.div 
-        style={{ y: yFrame }}
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-[90%] md:w-[80%] max-w-5xl h-[70vh] max-h-[800px] border border-[#e5e5e5] rounded-xl bg-white shadow-2xl shadow-black/5 overflow-hidden flex flex-col"
+      {/* Top nav overlay */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-6 md:px-10 h-14 bg-transparent"
       >
-        {/* Frame Top Bar */}
-        <div className="h-12 border-b border-[#e5e5e5] flex items-center justify-between px-6 bg-white/50 backdrop-blur-sm z-20 relative">
-          <span className="font-mono text-[10px] md:text-xs uppercase tracking-wider text-black">
-            © Alex Design & Strategy
-          </span>
-          <div className="hidden md:flex gap-6">
-            <a href="#about" className="font-mono text-xs uppercase text-black hover:text-primary transition-colors">About</a>
-            <a href="#projects" className="font-mono text-xs uppercase text-black hover:text-primary transition-colors">Projects</a>
-            <a href="#contact" className="font-mono text-xs uppercase text-black hover:text-primary transition-colors">Contact</a>
-          </div>
+        <span className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70">
+          © Alex Design &amp; Strategy
+        </span>
+        <div className="hidden md:flex items-center gap-12">
+          <a href="#projects" className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70 hover:text-black transition-colors">Projects</a>
+          <a href="#about" className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70 hover:text-black transition-colors">About</a>
         </div>
-
-        {/* Frame Content */}
-        <div className="relative flex-1 bg-[#f5f5f5] overflow-hidden">
-          <img 
-            src={`${import.meta.env.BASE_URL}images/profile.png`} 
-            alt="Alex Graham Portrait" 
-            className="w-full h-full object-cover grayscale"
-          />
-          
-          {/* Dark gradient overlay at bottom for text readability */}
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></div>
-
-          {/* Social Icons Bottom Left */}
-          <div className="absolute bottom-8 left-6 flex flex-col gap-4">
-            <a href="#" className="text-white hover:text-primary transition-colors">
-              <Twitter size={20} />
-            </a>
-            <a href="#" className="text-white hover:text-primary transition-colors">
-              <Linkedin size={20} />
-            </a>
-            <a href="#" className="text-white hover:text-primary transition-colors">
-              <Instagram size={20} />
-            </a>
-          </div>
-
-          {/* Title Bottom Right */}
-          <div className="absolute bottom-8 right-6 text-right">
-            <h2 className="text-white font-display font-bold text-2xl md:text-4xl leading-tight">
-              Web Designer <br />
-              Art Director
-            </h2>
-          </div>
-        </div>
+        <a href="#contact" className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-black/70 hover:text-black transition-colors hidden md:block">Contact</a>
       </motion.div>
+
+      {/* Social links — bottom left, with text labels */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        className="absolute bottom-8 left-6 md:left-10 z-20 flex flex-col gap-3"
+      >
+        {[
+          { icon: Linkedin, label: "Linkedin", href: "https://linkedin.com" },
+          { icon: Twitter, label: "Twitter", href: "https://twitter.com" },
+          { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
+        ].map(({ icon: Icon, label, href }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2.5 text-white hover:text-primary transition-colors group"
+          >
+            <Icon size={15} strokeWidth={1.5} />
+            <span className="font-['DM_Mono'] text-[11px] uppercase tracking-widest">
+              {label}
+            </span>
+          </a>
+        ))}
+      </motion.div>
+
+      {/* Title — bottom right */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        className="absolute bottom-8 right-6 md:right-10 z-20 text-right"
+      >
+        <p className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-white/70 mb-1">
+          //
+        </p>
+        <h2 className="font-['Inter_Tight'] font-bold text-white text-2xl md:text-4xl leading-tight">
+          Web Designer
+          <br />
+          Art Director
+        </h2>
+      </motion.div>
+
     </section>
   );
 }
