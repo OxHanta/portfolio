@@ -67,9 +67,6 @@ export function Hero() {
         transition={{ duration: 0.8, delay: 0.6 }}
         className="absolute bottom-8 right-6 md:right-10 z-20 text-right"
       >
-        <p className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-white/70 mb-1">
-          //
-        </p>
         <h2 className="font-['Inter_Tight'] font-bold text-white text-2xl md:text-4xl leading-tight">
           Web Designer
           <br />
