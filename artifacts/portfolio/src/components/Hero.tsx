@@ -24,12 +24,9 @@ export function Hero() {
         transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="absolute left-6 md:left-10 top-1/2 -translate-y-1/2 z-20"
       >
-        <p className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-white/50 mb-2">
-          Hello
-        </p>
-        <h1 className="font-['Inter_Tight'] font-black text-white leading-none">
-          <span className="block text-5xl md:text-7xl lg:text-8xl">Hi! I'm</span>
-          <span className="block text-6xl md:text-8xl lg:text-9xl text-white">Malik</span>
+        <h1 className="text-white leading-none">
+          <span className="block font-['Inter_Tight'] font-black text-5xl md:text-7xl lg:text-8xl">Hi!</span>
+          <span className="block font-['Inter'] font-normal italic text-5xl md:text-7xl lg:text-8xl tracking-tight">I'm Malik</span>
         </h1>
       </motion.div>
 
