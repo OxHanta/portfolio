@@ -6,8 +6,6 @@ const SKILLS = [
   "Vibe Coder",
 ];
 
-const SEP = "★";
-
 export function Ticker() {
   const items = [...SKILLS, ...SKILLS, ...SKILLS, ...SKILLS];
 
@@ -22,7 +20,12 @@ export function Ticker() {
             >
               {skill}
             </span>
-            <span className="text-[#FF442B] text-xs">{SEP}</span>
+            <img
+              src={`${import.meta.env.BASE_URL}images/star-sep.png`}
+              alt="★"
+              className="w-4 h-4 shrink-0"
+              draggable={false}
+            />
           </span>
         ))}
       </div>
