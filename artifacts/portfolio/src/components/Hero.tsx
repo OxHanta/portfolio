@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const CYCLING_WORDS = ["Build", "Code", "Shoot", "Fly"];
+const CYCLING_WORDS = ["Design", "Code", "Shoot", "Fly"];
 const GLITCH_CHARS = "!<>-_\\/[]{}=+*^?#@%&$";
 
 function useScramble(target: string) {
@@ -113,7 +113,7 @@ export function Hero() {
               <motion.span
                 key={CYCLING_WORDS[wordIndex]}
                 className="text-[#FF442B] inline-block"
-                style={{ minWidth: "5ch", lineHeight: 1.1 }}
+                style={{ minWidth: "6ch", lineHeight: 1.1 }}
                 initial={{ opacity: 0, x: -6 }}
                 animate={{
                   opacity: [0, 1, 0.7, 1, 0.85, 1],
