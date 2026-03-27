@@ -63,11 +63,7 @@ export function About() {
           ))}
         </h2>
 
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <p className="text-[#555] font-['Inter'] text-sm leading-relaxed max-w-sm">
-            Bringing your vision to life quickly and efficiently — whether it's branding, apps, or websites — I've got it covered, delivering smooth and effective solutions from start to finish.
-          </p>
-
+        <div className="flex justify-center">
           <a
             href="#projects"
             className="shrink-0 inline-flex items-center gap-2 border border-white/30 text-white font-['DM_Mono'] text-[11px] uppercase tracking-widest px-6 py-3 rounded-full hover:bg-white hover:text-black transition-all duration-300"
