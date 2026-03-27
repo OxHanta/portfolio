@@ -61,13 +61,13 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // Row 1 drifts up faster — feels further away (background layer)
-  const rawRow1Y = useTransform(scrollYProgress, [0, 1], [0, -180]);
-  const row1Y = useSpring(rawRow1Y, { stiffness: 80, damping: 20 });
+  // Row 1 drifts left as you scroll
+  const rawRow1X = useTransform(scrollYProgress, [0, 1], [0, -160]);
+  const row1X = useSpring(rawRow1X, { stiffness: 80, damping: 20 });
 
-  // Row 2 drifts up slower — feels closer (foreground layer)
-  const rawRow2Y = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const row2Y = useSpring(rawRow2Y, { stiffness: 80, damping: 20 });
+  // Row 2 drifts right as you scroll
+  const rawRow2X = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const row2X = useSpring(rawRow2X, { stiffness: 80, damping: 20 });
 
   // Bottom meta fades out as you scroll
   const metaOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
@@ -96,9 +96,9 @@ export function Hero() {
       {/* Main content */}
       <div className="relative z-10 select-none flex flex-col items-start w-fit mx-auto px-6">
 
-        {/* Row 1 — parallax layer (moves faster = feels deeper) */}
+        {/* Row 1 — drifts left on scroll */}
         <motion.div
-          style={{ y: row1Y }}
+          style={{ x: row1X }}
           className="flex items-baseline flex-wrap gap-x-3"
         >
           <span
@@ -124,9 +124,9 @@ export function Hero() {
           </span>
         </motion.div>
 
-        {/* Row 2 — parallax layer (moves slower = feels closer) */}
+        {/* Row 2 — drifts right on scroll */}
         <motion.div
-          style={{ y: row2Y }}
+          style={{ x: row2X }}
           className="flex items-end gap-5 mt-1 pl-[40px] pr-[40px]"
         >
           <p
