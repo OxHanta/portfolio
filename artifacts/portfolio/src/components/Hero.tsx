@@ -68,7 +68,7 @@ export function Hero() {
             className="flex items-end gap-3 text-4xl md:text-5xl xl:text-6xl text-white font-black leading-none tracking-tight"
           >
             I
-            <span className="relative overflow-hidden" style={{ height: "1.1em", display: "inline-flex", alignItems: "flex-end" }}>
+            <span className="relative overflow-hidden" style={{ height: "1.1em", minWidth: "5ch", display: "inline-flex", alignItems: "flex-end" }}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={CYCLING_WORDS[wordIndex]}
