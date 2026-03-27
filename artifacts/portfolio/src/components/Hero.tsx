@@ -16,7 +16,6 @@ export function Hero() {
 
   return (
     <section className="relative w-full h-screen bg-[#0D0D0D] flex items-center justify-center overflow-hidden">
-
       {/* Vignette */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
@@ -24,7 +23,6 @@ export function Hero() {
           background: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%)",
         }}
       />
-
       {/* Main content — w-fit so container shrinks to text width, mx-auto centers it */}
       <div className="relative z-10 select-none flex flex-col items-start w-fit mx-auto px-6">
 
@@ -54,7 +52,7 @@ export function Hero() {
         </div>
 
         {/* Row 2 — tagline left + I Build right */}
-        <div className="flex items-end gap-5 mt-1">
+        <div className="flex items-end gap-5 mt-1 pl-[50px] pr-[50px] mr-[0px]">
           <p
             style={{ fontFamily: "'Nunito', sans-serif" }}
             className="text-xs md:text-sm text-white/50 leading-snug font-normal shrink-0"
@@ -85,7 +83,6 @@ export function Hero() {
           </span>
         </div>
       </div>
-
       {/* Hover image — fixed bottom position, animate in/out */}
       <AnimatePresence>
         {malikHovered && (
@@ -106,7 +103,6 @@ export function Hero() {
           </motion.div>
         )}
       </AnimatePresence>
-
       {/* Bottom metadata */}
       <div className="absolute bottom-8 left-0 right-0 flex justify-between px-6 md:px-10 z-10 pointer-events-none">
         <span
