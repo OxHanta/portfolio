@@ -78,7 +78,7 @@ export function Hero() {
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   style={{ display: "inline-block", lineHeight: 1.1 }}
                 >
-                  {CYCLING_WORDS[wordIndex]}
+                  <span className="text-[#FF442B]">{CYCLING_WORDS[wordIndex]}</span>
                 </motion.span>
               </AnimatePresence>
             </span>
