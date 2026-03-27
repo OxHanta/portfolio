@@ -169,24 +169,49 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Hover image — fixed bottom position */}
+      {/* Hover photos — 3 images fan out from centre */}
       <AnimatePresence>
         {malikHovered && (
-          <motion.div
-            className="absolute z-20 pointer-events-none"
-            style={{ bottom: "6%", left: "50%", x: "-50%" }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 30 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}images/malik-hover.png`}
+          <>
+            {/* Photo 1 — B&W glasses, fans to left-centre */}
+            <motion.img
+              src={`${import.meta.env.BASE_URL}images/malik-2.png`}
               alt="Malik"
-              className="w-[65vw] max-w-3xl"
               draggable={false}
+              className="absolute z-20 pointer-events-none rounded-2xl object-cover"
+              style={{ width: 160, height: 170, left: "8%", top: "50%", translateY: "-50%" }}
+              initial={{ opacity: 0, x: 220, y: "-50%" }}
+              animate={{ opacity: 1, x: 0, y: "-50%" }}
+              exit={{ opacity: 0, x: 220, y: "-50%" }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0 }}
             />
-          </motion.div>
+
+            {/* Photo 2 — Orange portrait, fans to top-right */}
+            <motion.img
+              src={`${import.meta.env.BASE_URL}images/malik-1.png`}
+              alt="Malik"
+              draggable={false}
+              className="absolute z-20 pointer-events-none rounded-2xl object-cover"
+              style={{ width: 155, height: 165, left: "68%", top: "18%", translateX: "-50%" }}
+              initial={{ opacity: 0, x: "-50%", y: 160 }}
+              animate={{ opacity: 1, x: "-50%", y: 0 }}
+              exit={{ opacity: 0, x: "-50%", y: 160 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.07 }}
+            />
+
+            {/* Photo 3 — Casual portrait, fans to bottom-right */}
+            <motion.img
+              src={`${import.meta.env.BASE_URL}images/malik-3.png`}
+              alt="Malik"
+              draggable={false}
+              className="absolute z-20 pointer-events-none rounded-2xl object-cover"
+              style={{ width: 158, height: 168, left: "60%", top: "68%", translateX: "-50%" }}
+              initial={{ opacity: 0, x: "-50%", y: -140 }}
+              animate={{ opacity: 1, x: "-50%", y: 0 }}
+              exit={{ opacity: 0, x: "-50%", y: -140 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.13 }}
+            />
+          </>
         )}
       </AnimatePresence>
 
