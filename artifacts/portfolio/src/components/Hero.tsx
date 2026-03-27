@@ -1,40 +1,25 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function Hero() {
   const [malikHovered, setMalikHovered] = useState(false);
-  const [imgPos, setImgPos] = useState({ x: 0, y: 0 });
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const handleMalikMove = (e: React.MouseEvent) => {
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setImgPos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full h-screen bg-[#0D0D0D] flex items-center justify-center overflow-hidden"
-      onMouseMove={malikHovered ? handleMalikMove : undefined}
-    >
-      {/* Subtle noise/vignette */}
+    <section className="relative w-full h-screen bg-[#0D0D0D] flex items-center justify-center overflow-hidden">
+
+      {/* Vignette */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
-          background:
-            "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%)",
+          background: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%)",
         }}
       />
 
-      {/* Main content — contained block, centered on page */}
-      <div className="relative z-10 select-none px-6 w-full max-w-3xl mx-auto">
+      {/* Main content — w-fit so container shrinks to text width, mx-auto centers it */}
+      <div className="relative z-10 select-none flex flex-col items-start w-fit mx-auto px-6">
 
         {/* Row 1 — Hello, I'm Malik* */}
-        <div className="flex items-baseline flex-wrap gap-x-3 gap-y-0">
+        <div className="flex items-baseline flex-wrap gap-x-3">
           <span
             style={{ fontFamily: "'Antic', sans-serif" }}
             className="text-5xl md:text-6xl xl:text-7xl text-white leading-none"
@@ -58,8 +43,8 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Row 2 — tagline left + I Build right, side by side */}
-        <div className="flex items-end gap-4 mt-1">
+        {/* Row 2 — tagline left + I Build right */}
+        <div className="flex items-end gap-5 mt-1">
           <p
             style={{ fontFamily: "'Nunito', sans-serif" }}
             className="text-xs md:text-sm text-white/50 leading-snug font-normal shrink-0"
@@ -77,33 +62,29 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Hover image — follows cursor */}
+      {/* Hover image — fixed bottom position, animate in/out */}
       <AnimatePresence>
         {malikHovered && (
           <motion.div
-            className="absolute z-30 pointer-events-none"
-            style={{
-              left: imgPos.x,
-              top: imgPos.y,
-              transform: "translate(-50%, -110%)",
-            }}
-            initial={{ opacity: 0, scale: 0.88, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.88, y: 12 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute z-20 pointer-events-none"
+            style={{ bottom: "6%", left: "50%", x: "-50%" }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 30 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
             <img
               src={`${import.meta.env.BASE_URL}images/malik-hover.png`}
               alt="Malik"
-              className="w-[480px] max-w-[80vw] rounded-2xl"
+              className="w-[65vw] max-w-3xl"
               draggable={false}
             />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Bottom nav hint */}
-      <div className="absolute bottom-8 left-0 right-0 flex justify-between items-end px-6 md:px-10 z-10">
+      {/* Bottom metadata */}
+      <div className="absolute bottom-8 left-0 right-0 flex justify-between px-6 md:px-10 z-10 pointer-events-none">
         <span
           style={{ fontFamily: "'Chivo Mono', monospace" }}
           className="text-[10px] uppercase tracking-widest text-white/30"
