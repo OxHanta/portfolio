@@ -52,7 +52,7 @@ export function Hero() {
         </div>
 
         {/* Row 2 — tagline left + I Build right */}
-        <div className="flex items-end gap-5 mt-1 pl-[50px] pr-[50px] mr-[0px]">
+        <div className="flex items-end gap-5 mt-1 mr-[0px] pl-[40px] pr-[40px]">
           <p
             style={{ fontFamily: "'Nunito', sans-serif" }}
             className="text-xs md:text-sm text-white/50 leading-snug font-normal shrink-0"
