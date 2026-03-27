@@ -1,3 +1,15 @@
+import { useRef } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+  wrap,
+} from "framer-motion";
+
 const SKILLS = [
   "Graphic Designer",
   "Motion Designer",
@@ -7,11 +19,38 @@ const SKILLS = [
 ];
 
 export function Ticker() {
+  const baseX = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, {
+    damping: 60,
+    stiffness: 300,
+  });
+  const velocityFactor = useTransform(
+    smoothVelocity,
+    [-2000, 0, 2000],
+    [-4, 0, 4],
+    { clamp: false }
+  );
+
+  // x wraps between -25% and 0% (4 copies → each copy is 25% of track)
+  const x = useTransform(baseX, (v) => `${wrap(-25, 0, v)}%`);
+
+  const BASE_SPEED = -4; // % per second — negative = leftward
+
+  useAnimationFrame((_t, delta) => {
+    const vf = velocityFactor.get();
+    // (1 + vf): scrolling down multiplies speed, scrolling up reverses direction
+    const moveBy = BASE_SPEED * (delta / 1000) * (1 + vf);
+    baseX.set(baseX.get() + moveBy);
+  });
+
+  // 4 copies so wrap is always seamless
   const items = [...SKILLS, ...SKILLS, ...SKILLS, ...SKILLS];
 
   return (
     <div className="w-full overflow-hidden bg-[#0D0D0D] border-y border-white/10 py-4 select-none">
-      <div className="ticker-track flex items-center whitespace-nowrap">
+      <motion.div style={{ x }} className="flex items-center whitespace-nowrap w-max">
         {items.map((skill, i) => (
           <span key={i} className="flex items-center shrink-0">
             <span
@@ -28,7 +67,7 @@ export function Ticker() {
             />
           </span>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }

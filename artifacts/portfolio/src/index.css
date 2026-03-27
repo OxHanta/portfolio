@@ -102,18 +102,6 @@ html {
   overflow-x: hidden;
 }
 
-/* Ticker / Marquee */
-@keyframes ticker-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-.ticker-track {
-  animation: ticker-scroll 18s linear infinite;
-  width: max-content;
-}
-.ticker-track:hover {
-  animation-play-state: paused;
-}
 
 /* Hide default cursor — replaced by CustomCursor */
 *, *::before, *::after {
