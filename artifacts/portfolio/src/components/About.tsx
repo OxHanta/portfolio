@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 
 const SENTENCE =
-  "I'm a versatile creative who helps brands, founders and creators turn ideas into real products. I focus on sharp visuals, bold storytelling, and fast execution... across design, motion, and video.";
+  "I'm a versatile creative who helps brands, founders and creators turn ideas into real products, across design, motion, and video.";
 
 function Word({
   word,
