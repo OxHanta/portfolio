@@ -70,10 +70,10 @@ export function Hero() {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={CYCLING_WORDS[wordIndex]}
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
                   style={{ display: "inline-block", lineHeight: 1.1 }}
                 >
                   <span className="text-[#b8752a]">{CYCLING_WORDS[wordIndex]}</span>
