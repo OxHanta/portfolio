@@ -1,8 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+
+const CYCLING_WORDS = ["Build", "Code", "Shoot", "Fly"];
 
 export function Hero() {
   const [malikHovered, setMalikHovered] = useState(false);
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setWordIndex((i) => (i + 1) % CYCLING_WORDS.length);
+    }, 1800);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <section className="relative w-full h-screen bg-[#0D0D0D] flex items-center justify-center overflow-hidden">
@@ -55,9 +65,23 @@ export function Hero() {
           </p>
           <span
             style={{ fontFamily: "'Chivo Mono', monospace" }}
-            className="text-4xl md:text-5xl xl:text-6xl text-white font-black leading-none tracking-tight"
+            className="flex items-end gap-3 text-4xl md:text-5xl xl:text-6xl text-white font-black leading-none tracking-tight"
           >
-            I&nbsp;&nbsp;Build
+            I
+            <span className="relative overflow-hidden" style={{ height: "1.1em", display: "inline-flex", alignItems: "flex-end" }}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={CYCLING_WORDS[wordIndex]}
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  exit={{ y: "-100%", opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ display: "inline-block", lineHeight: 1.1 }}
+                >
+                  {CYCLING_WORDS[wordIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </span>
         </div>
       </div>
