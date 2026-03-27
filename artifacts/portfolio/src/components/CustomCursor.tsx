@@ -20,8 +20,8 @@ export function CustomCursor() {
   const mouseY = useMotionValue(-200);
 
   // Very slow spring = liquid lag
-  const liquidX = useSpring(mouseX, { stiffness: 28, damping: 14, mass: 1.4 });
-  const liquidY = useSpring(mouseY, { stiffness: 28, damping: 14, mass: 1.4 });
+  const liquidX = useSpring(mouseX, { stiffness: 65, damping: 16, mass: 0.7 });
+  const liquidY = useSpring(mouseY, { stiffness: 65, damping: 16, mass: 0.7 });
 
   // Cycle blob shapes over time
   useAnimationFrame((_t, delta) => {
@@ -73,8 +73,8 @@ export function CustomCursor() {
           borderRadius: BLOB_SHAPES[blobIndex],
         }}
         animate={{
-          width: hovered ? 72 : 44,
-          height: hovered ? 72 : 44,
+          width: hovered ? 58 : 34,
+          height: hovered ? 58 : 34,
           opacity: visible ? 1 : 0,
           scale: hovered ? 1.15 : 1,
           borderRadius: BLOB_SHAPES[blobIndex],
