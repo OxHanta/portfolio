@@ -36,7 +36,7 @@ export function Ticker() {
   // x wraps between -25% and 0% (4 copies → each copy is 25% of track)
   const x = useTransform(baseX, (v) => `${wrap(-25, 0, v)}%`);
 
-  const BASE_SPEED = -4; // % per second — negative = leftward
+  const BASE_SPEED = -1.5; // % per second — negative = leftward
 
   useAnimationFrame((_t, delta) => {
     const vf = velocityFactor.get();

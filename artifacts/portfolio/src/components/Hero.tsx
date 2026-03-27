@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useSpring,
+} from "framer-motion";
 
 const CYCLING_WORDS = ["Design", "Code", "Shoot", "Fly"];
 const GLITCH_CHARS = "!<>-_\\/[]{}=+*^?#@%&$";
@@ -47,6 +53,24 @@ export function Hero() {
   const [malikHovered, setMalikHovered] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
   const scrambled = useScramble(CYCLING_WORDS[wordIndex]);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Scroll tracking scoped to the hero section
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Row 1 drifts up faster — feels further away (background layer)
+  const rawRow1Y = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const row1Y = useSpring(rawRow1Y, { stiffness: 80, damping: 20 });
+
+  // Row 2 drifts up slower — feels closer (foreground layer)
+  const rawRow2Y = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const row2Y = useSpring(rawRow2Y, { stiffness: 80, damping: 20 });
+
+  // Bottom meta fades out as you scroll
+  const metaOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -56,21 +80,27 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full h-screen bg-[#0D0D0D] flex items-center justify-center overflow-hidden">
-
+    <section
+      ref={sectionRef}
+      className="relative w-full h-screen bg-[#0D0D0D] flex items-center justify-center overflow-hidden"
+    >
       {/* Vignette */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
-          background: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%)",
+          background:
+            "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%)",
         }}
       />
 
       {/* Main content */}
       <div className="relative z-10 select-none flex flex-col items-start w-fit mx-auto px-6">
 
-        {/* Row 1 — Hello, I'm Malik* */}
-        <div className="flex items-baseline flex-wrap gap-x-3">
+        {/* Row 1 — parallax layer (moves faster = feels deeper) */}
+        <motion.div
+          style={{ y: row1Y }}
+          className="flex items-baseline flex-wrap gap-x-3"
+        >
           <span
             style={{ fontFamily: "'Antic', sans-serif" }}
             className="text-5xl md:text-6xl xl:text-7xl text-white leading-none"
@@ -92,10 +122,13 @@ export function Hero() {
               *
             </sup>
           </span>
-        </div>
+        </motion.div>
 
-        {/* Row 2 — tagline left + I [word] right */}
-        <div className="flex items-end gap-5 mt-1 pl-[40px] pr-[40px]">
+        {/* Row 2 — parallax layer (moves slower = feels closer) */}
+        <motion.div
+          style={{ y: row2Y }}
+          className="flex items-end gap-5 mt-1 pl-[40px] pr-[40px]"
+        >
           <p
             style={{ fontFamily: "'Nunito', sans-serif" }}
             className="text-xs md:text-sm text-white/50 leading-snug font-normal shrink-0"
@@ -133,7 +166,7 @@ export function Hero() {
               </motion.span>
             </AnimatePresence>
           </span>
-        </div>
+        </motion.div>
       </div>
 
       {/* Hover image — fixed bottom position */}
@@ -157,8 +190,11 @@ export function Hero() {
         )}
       </AnimatePresence>
 
-      {/* Bottom metadata */}
-      <div className="absolute bottom-8 left-0 right-0 flex justify-between px-6 md:px-10 z-10 pointer-events-none">
+      {/* Bottom metadata — fades as you scroll */}
+      <motion.div
+        style={{ opacity: metaOpacity }}
+        className="absolute bottom-8 left-0 right-0 flex justify-between px-6 md:px-10 z-10 pointer-events-none"
+      >
         <span
           style={{ fontFamily: "'Chivo Mono', monospace" }}
           className="text-[10px] uppercase tracking-widest text-white/30"
@@ -171,7 +207,7 @@ export function Hero() {
         >
           Scroll ↓
         </span>
-      </div>
+      </motion.div>
     </section>
   );
 }
