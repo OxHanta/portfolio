@@ -190,63 +190,42 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Hover photos — 3 images fan out from centre */}
+      {/* Hover photos — 6 images fan out from centre */}
       <AnimatePresence>
         {malikHovered && (
           <>
-            {/* Photo 1 — B&W glasses, fans to left-centre */}
-            <motion.img
-              src={`${import.meta.env.BASE_URL}images/malik-2.png`}
-              alt="Malik"
-              draggable={false}
-              className="absolute z-20 pointer-events-none rounded-2xl object-cover"
-              style={{
-                width: 160, height: 170,
-                left: "8%", top: "50%", translateY: "-50%",
-                rotateY, rotateX,
-                transformPerspective: 700,
-              }}
-              initial={{ opacity: 0, x: 220, y: "-50%" }}
-              animate={{ opacity: 1, x: 0, y: "-50%" }}
-              exit={{ opacity: 0, x: 220, y: "-50%" }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0 }}
-            />
-
-            {/* Photo 2 — Orange portrait, fans to top-right */}
-            <motion.img
-              src={`${import.meta.env.BASE_URL}images/malik-1.png`}
-              alt="Malik"
-              draggable={false}
-              className="absolute z-20 pointer-events-none rounded-2xl object-cover"
-              style={{
-                width: 155, height: 165,
-                left: "68%", top: "18%", translateX: "-50%",
-                rotateY, rotateX,
-                transformPerspective: 900,
-              }}
-              initial={{ opacity: 0, x: "-50%", y: 160 }}
-              animate={{ opacity: 1, x: "-50%", y: 0 }}
-              exit={{ opacity: 0, x: "-50%", y: 160 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.07 }}
-            />
-
-            {/* Photo 3 — Casual portrait, fans to bottom-right */}
-            <motion.img
-              src={`${import.meta.env.BASE_URL}images/malik-3.png`}
-              alt="Malik"
-              draggable={false}
-              className="absolute z-20 pointer-events-none rounded-2xl object-cover"
-              style={{
-                width: 158, height: 168,
-                left: "60%", top: "68%", translateX: "-50%",
-                rotateY, rotateX,
-                transformPerspective: 800,
-              }}
-              initial={{ opacity: 0, x: "-50%", y: -140 }}
-              animate={{ opacity: 1, x: "-50%", y: 0 }}
-              exit={{ opacity: 0, x: "-50%", y: -140 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.13 }}
-            />
+            {[
+              // src,          w,   h,   left,  top,   tX,     tY,     iX,   iY,    perspective, delay
+              ["malik-2.png", 155, 165, "10%", "50%", "0%",  "-50%",  210,   0,    700,  0     ],
+              ["malik-1.png", 150, 160, "50%", "22%", "-50%","0%",    0,    150,   900,  0.06  ],
+              ["malik-3.png", 150, 160, "50%", "72%", "-50%","0%",    0,   -150,   800,  0.10  ],
+              ["malik-4.png", 148, 158, "84%", "25%", "-50%","0%",   -180,  140,   750,  0.14  ],
+              ["malik-5.png", 148, 158, "10%", "70%", "0%",  "0%",    200, -110,   850,  0.18  ],
+              ["malik-6.png", 148, 158, "84%", "68%", "-50%","0%",   -180, -110,   800,  0.22  ],
+            ].map(([src, w, h, left, top, tX, tY, iX, iY, persp, delay]) => (
+              <motion.img
+                key={src as string}
+                src={`${import.meta.env.BASE_URL}images/${src}`}
+                alt="Malik"
+                draggable={false}
+                className="absolute z-20 pointer-events-none rounded-2xl object-cover"
+                style={{
+                  width: w as number,
+                  height: h as number,
+                  left: left as string,
+                  top: top as string,
+                  translateX: tX as string,
+                  translateY: tY as string,
+                  rotateY,
+                  rotateX,
+                  transformPerspective: persp as number,
+                }}
+                initial={{ opacity: 0, x: iX as number, y: iY as number }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                exit={{   opacity: 0, x: iX as number, y: iY as number }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: delay as number }}
+              />
+            ))}
           </>
         )}
       </AnimatePresence>
