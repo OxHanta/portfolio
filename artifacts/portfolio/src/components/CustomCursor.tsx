@@ -1,16 +1,36 @@
-import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, useMotionValue, useSpring, useAnimationFrame } from "framer-motion";
+
+// Blob border-radius shapes — cycle through these for the liquid morph
+const BLOB_SHAPES = [
+  "60% 40% 30% 70% / 60% 30% 70% 40%",
+  "40% 60% 70% 30% / 40% 70% 30% 60%",
+  "50% 50% 30% 70% / 30% 60% 40% 70%",
+  "70% 30% 50% 50% / 50% 40% 60% 50%",
+  "30% 70% 60% 40% / 70% 50% 30% 60%",
+];
 
 export function CustomCursor() {
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [blobIndex, setBlobIndex] = useState(0);
+  const blobTimer = useRef(0);
 
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
+  const mouseX = useMotionValue(-200);
+  const mouseY = useMotionValue(-200);
 
-  const springConfig = { damping: 22, stiffness: 200, mass: 0.5 };
-  const ringX = useSpring(mouseX, springConfig);
-  const ringY = useSpring(mouseY, springConfig);
+  // Very slow spring = liquid lag
+  const liquidX = useSpring(mouseX, { stiffness: 28, damping: 14, mass: 1.4 });
+  const liquidY = useSpring(mouseY, { stiffness: 28, damping: 14, mass: 1.4 });
+
+  // Cycle blob shapes over time
+  useAnimationFrame((_t, delta) => {
+    blobTimer.current += delta;
+    if (blobTimer.current > 420) {
+      setBlobIndex((i) => (i + 1) % BLOB_SHAPES.length);
+      blobTimer.current = 0;
+    }
+  });
 
   useEffect(() => {
     const move = (e: MouseEvent) => {
@@ -27,46 +47,48 @@ export function CustomCursor() {
       setHovered(isInteractive);
     };
 
-    const hide = () => setVisible(false);
-    const show = () => setVisible(true);
-
     window.addEventListener("mousemove", move);
     window.addEventListener("mouseover", checkHover);
-    window.addEventListener("mouseleave", hide);
-    window.addEventListener("mouseenter", show);
+    window.addEventListener("mouseleave", () => setVisible(false));
+    window.addEventListener("mouseenter", () => setVisible(true));
 
     return () => {
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", checkHover);
-      window.removeEventListener("mouseleave", hide);
-      window.removeEventListener("mouseenter", show);
     };
   }, [mouseX, mouseY, visible]);
 
-  if (typeof window === "undefined") return null;
-
   return (
     <>
-      {/* Trailing ring */}
+      {/* Liquid blob trail — mix-blend-mode: difference inverts it */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full border"
+        className="fixed top-0 left-0 pointer-events-none z-[9999]"
         style={{
-          x: ringX,
-          y: ringY,
+          x: liquidX,
+          y: liquidY,
           translateX: "-50%",
           translateY: "-50%",
+          backgroundColor: "#ffffff",
+          mixBlendMode: "difference",
+          borderRadius: BLOB_SHAPES[blobIndex],
         }}
         animate={{
-          width: hovered ? 48 : 32,
-          height: hovered ? 48 : 32,
-          borderColor: hovered ? "#FF442B" : "rgba(255,255,255,0.6)",
+          width: hovered ? 72 : 44,
+          height: hovered ? 72 : 44,
           opacity: visible ? 1 : 0,
-          scale: hovered ? 1.1 : 1,
+          scale: hovered ? 1.15 : 1,
+          borderRadius: BLOB_SHAPES[blobIndex],
         }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        transition={{
+          width: { duration: 0.3, ease: "easeOut" },
+          height: { duration: 0.3, ease: "easeOut" },
+          opacity: { duration: 0.2 },
+          scale: { duration: 0.3 },
+          borderRadius: { duration: 0.42, ease: "easeInOut" },
+        }}
       />
 
-      {/* Sharp dot — instant */}
+      {/* Sharp dot — instant follow, also inverted */}
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
         style={{
@@ -74,13 +96,12 @@ export function CustomCursor() {
           y: mouseY,
           translateX: "-50%",
           translateY: "-50%",
+          backgroundColor: "#ffffff",
+          mixBlendMode: "difference",
+          width: 6,
+          height: 6,
         }}
-        animate={{
-          width: hovered ? 6 : 5,
-          height: hovered ? 6 : 5,
-          backgroundColor: hovered ? "#FF442B" : "#ffffff",
-          opacity: visible ? 1 : 0,
-        }}
+        animate={{ opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.15 }}
       />
     </>

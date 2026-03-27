@@ -63,6 +63,7 @@ export function Ticker() {
               src={`${import.meta.env.BASE_URL}images/star-sep.png`}
               alt="★"
               className="w-4 h-4 shrink-0"
+              style={{ filter: "hue-rotate(-20deg) saturate(3) brightness(1.2)" }}
               draggable={false}
             />
           </span>
