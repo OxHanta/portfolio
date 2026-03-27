@@ -53,6 +53,7 @@ function useScramble(target: string) {
 export function Hero() {
   const [malikHovered, setMalikHovered] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
   const scrambled = useScramble(CYCLING_WORDS[wordIndex]);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -96,6 +97,12 @@ export function Hero() {
       setWordIndex((i) => (i + 1) % CYCLING_WORDS.length);
     }, 3000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   return (
@@ -190,9 +197,9 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Hover photos — 5 images pop in with spring rotation */}
+      {/* Hover photos — desktop only, 5 images pop in with spring rotation */}
       <AnimatePresence>
-        {malikHovered && (
+        {!isMobile && malikHovered && (
           <>
             {([
               // [src,          w,   h,   left,   top,    tX,      tY,      initRot, persp, delay]
