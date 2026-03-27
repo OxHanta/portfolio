@@ -190,40 +190,41 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Hover photos — 6 images fan out from centre */}
+      {/* Hover photos — 5 images pop in with spring rotation */}
       <AnimatePresence>
         {malikHovered && (
           <>
-            {[
-              // src,          w,   h,   left,  top,   tX,     tY,     iX,   iY,    perspective, delay
-              ["malik-2.png", 155, 165, "10%", "50%", "0%",  "-50%",  210,   0,    700,  0     ],
-              ["malik-1.png", 150, 160, "50%", "22%", "-50%","0%",    0,    150,   900,  0.06  ],
-              ["malik-3.png", 150, 160, "50%", "72%", "-50%","0%",    0,   -150,   800,  0.10  ],
-              ["malik-4.png", 148, 158, "84%", "25%", "-50%","0%",   -180,  140,   750,  0.14  ],
-              ["malik-5.png", 148, 158, "10%", "70%", "0%",  "0%",    200, -110,   850,  0.18  ],
-              ["malik-6.png", 148, 158, "84%", "68%", "-50%","0%",   -180, -110,   800,  0.22  ],
-            ].map(([src, w, h, left, top, tX, tY, iX, iY, persp, delay]) => (
+            {([
+              // [src,          w,   h,   left,   top,    tX,      tY,      initRot, persp, delay]
+              ["malik-2.png", 155, 168, "8%",   "44%",  "0%",   "-50%",   -22,     700,   0    ],
+              ["malik-1.png", 150, 162, "52%",  "14%",  "-50%", "0%",      18,     900,   0.07 ],
+              ["malik-3.png", 150, 162, "52%",  "74%",  "-50%", "0%",     -16,     800,   0.12 ],
+              ["malik-5.png", 148, 160, "9%",   "74%",  "0%",   "0%",      20,     850,   0.17 ],
+              ["malik-6.png", 148, 160, "88%",  "48%",  "-50%", "-50%",   -18,     800,   0.22 ],
+            ] as const).map(([src, w, h, left, top, tX, tY, initRot, persp, delay]) => (
               <motion.img
-                key={src as string}
+                key={src}
                 src={`${import.meta.env.BASE_URL}images/${src}`}
                 alt="Malik"
                 draggable={false}
                 className="absolute z-20 pointer-events-none rounded-2xl object-cover"
                 style={{
-                  width: w as number,
-                  height: h as number,
-                  left: left as string,
-                  top: top as string,
-                  translateX: tX as string,
-                  translateY: tY as string,
-                  rotateY,
-                  rotateX,
-                  transformPerspective: persp as number,
+                  width: w, height: h,
+                  left, top,
+                  translateX: tX, translateY: tY,
+                  rotateY, rotateX,
+                  transformPerspective: persp,
                 }}
-                initial={{ opacity: 0, x: iX as number, y: iY as number }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                exit={{   opacity: 0, x: iX as number, y: iY as number }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: delay as number }}
+                initial={{ scale: 0, rotate: initRot, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0,       opacity: 1 }}
+                exit={{   scale: 0, rotate: -initRot, opacity: 0 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 380,
+                  damping: 22,
+                  delay,
+                  opacity: { duration: 0.15, delay },
+                }}
               />
             ))}
           </>
