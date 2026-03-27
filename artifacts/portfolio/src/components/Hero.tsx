@@ -5,6 +5,7 @@ import {
   useScroll,
   useTransform,
   useSpring,
+  useMotionValue,
 } from "framer-motion";
 
 const CYCLING_WORDS = ["Design", "Code", "Shoot", "Fly"];
@@ -72,6 +73,24 @@ export function Hero() {
   // Bottom meta fades out as you scroll
   const metaOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
+  // Mouse tilt tracking — normalised -1 to +1
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateY = useSpring(useTransform(tiltX, [-1, 1], [-14, 14]), { stiffness: 90, damping: 18 });
+  const rotateX = useSpring(useTransform(tiltY, [-1, 1], [8, -8]),  { stiffness: 90, damping: 18 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    tiltX.set(((e.clientX - rect.left) / rect.width)  * 2 - 1);
+    tiltY.set(((e.clientY - rect.top)  / rect.height) * 2 - 1);
+  };
+
+  const handleMouseLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+
   useEffect(() => {
     const id = setInterval(() => {
       setWordIndex((i) => (i + 1) % CYCLING_WORDS.length);
@@ -83,6 +102,8 @@ export function Hero() {
     <section
       ref={sectionRef}
       className="relative w-full h-screen bg-[#0D0D0D] flex items-center justify-center overflow-hidden"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
     >
       {/* Vignette */}
       <div
@@ -179,7 +200,12 @@ export function Hero() {
               alt="Malik"
               draggable={false}
               className="absolute z-20 pointer-events-none rounded-2xl object-cover"
-              style={{ width: 160, height: 170, left: "8%", top: "50%", translateY: "-50%" }}
+              style={{
+                width: 160, height: 170,
+                left: "8%", top: "50%", translateY: "-50%",
+                rotateY, rotateX,
+                transformPerspective: 700,
+              }}
               initial={{ opacity: 0, x: 220, y: "-50%" }}
               animate={{ opacity: 1, x: 0, y: "-50%" }}
               exit={{ opacity: 0, x: 220, y: "-50%" }}
@@ -192,7 +218,12 @@ export function Hero() {
               alt="Malik"
               draggable={false}
               className="absolute z-20 pointer-events-none rounded-2xl object-cover"
-              style={{ width: 155, height: 165, left: "68%", top: "18%", translateX: "-50%" }}
+              style={{
+                width: 155, height: 165,
+                left: "68%", top: "18%", translateX: "-50%",
+                rotateY, rotateX,
+                transformPerspective: 900,
+              }}
               initial={{ opacity: 0, x: "-50%", y: 160 }}
               animate={{ opacity: 1, x: "-50%", y: 0 }}
               exit={{ opacity: 0, x: "-50%", y: 160 }}
@@ -205,7 +236,12 @@ export function Hero() {
               alt="Malik"
               draggable={false}
               className="absolute z-20 pointer-events-none rounded-2xl object-cover"
-              style={{ width: 158, height: 168, left: "60%", top: "68%", translateX: "-50%" }}
+              style={{
+                width: 158, height: 168,
+                left: "60%", top: "68%", translateX: "-50%",
+                rotateY, rotateX,
+                transformPerspective: 800,
+              }}
               initial={{ opacity: 0, x: "-50%", y: -140 }}
               animate={{ opacity: 1, x: "-50%", y: 0 }}
               exit={{ opacity: 0, x: "-50%", y: -140 }}
