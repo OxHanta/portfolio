@@ -143,16 +143,23 @@ export function Projects() {
         Work that<br />Speaks Louder
       </h2>
 
-      {/* Group 1 (projects 1–4) — drifts left */}
+      {/* Row 1 — 3 cards, drifts left */}
       <motion.div style={{ x: leftX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
-        {PROJECTS.slice(0, 4).map((project) => (
+        {PROJECTS.slice(0, 3).map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </motion.div>
 
-      {/* Group 2 (projects 5–8) — drifts right */}
-      <motion.div style={{ x: rightX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {PROJECTS.slice(4).map((project) => (
+      {/* Row 2 — 3 cards, drifts right */}
+      <motion.div style={{ x: rightX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+        {PROJECTS.slice(3, 6).map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </motion.div>
+
+      {/* Row 3 — remaining cards, drifts left */}
+      <motion.div style={{ x: leftX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {PROJECTS.slice(6).map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </motion.div>
