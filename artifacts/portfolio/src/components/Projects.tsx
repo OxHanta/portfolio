@@ -87,25 +87,19 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="bg-[#0D0D0D] border-t border-white/10 px-6 md:px-16 py-20 md:py-28"
+      className="relative bg-[#0D0D0D] border-t border-white/10 px-6 md:px-16 py-20 md:py-28"
     >
-      {/* Header */}
-      <div className="mb-14 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-        <div>
-          <p
-            style={{ fontFamily: "'DM Mono', monospace" }}
-            className="text-[#FF442B] text-[11px] uppercase tracking-widest mb-5"
-          >Projects</p>
-          <h2
-            style={{ fontFamily: "'Inter Tight', sans-serif" }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight"
-          >
-            Work that<br />Speaks Louder
-          </h2>
-        </div>
+      <p className="absolute top-4 left-6 md:left-10 font-['DM_Mono'] text-[11px] uppercase tracking-widest text-[#FF442B]">
+        Projects
+      </p>
 
-      </div>
-      {/* 3-column grid */}
+      <h2
+        style={{ fontFamily: "'Inter Tight', sans-serif" }}
+        className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-14 md:mb-16"
+      >
+        Work that<br />Speaks Louder
+      </h2>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {PROJECTS.map((project) => (
           <ProjectCard key={project.id} project={project} />
