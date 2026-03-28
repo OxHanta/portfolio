@@ -45,10 +45,7 @@ export function About() {
       ref={containerRef}
       className="relative bg-[#0C0C0C] min-h-screen flex flex-col justify-center px-6 md:px-16"
     >
-      <p className="absolute top-4 left-6 md:left-10 font-['DM_Mono'] text-[11px] uppercase tracking-widest text-primary">
-        // Intro
-      </p>
-
+      <p className="absolute top-4 left-6 md:left-10 font-['DM_Mono'] text-[11px] uppercase tracking-widest text-primary">About</p>
       <div className="max-w-5xl mx-auto w-full py-24">
 
         <h2 className="font-['Inter_Tight'] font-bold text-4xl md:text-6xl lg:text-7xl leading-[1.05] mb-12 text-center">
