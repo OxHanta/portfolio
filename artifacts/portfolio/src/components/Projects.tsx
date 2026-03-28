@@ -106,13 +106,6 @@ export function Projects() {
           </h2>
         </div>
 
-        <p
-          style={{ fontFamily: "'Inter', sans-serif" }}
-          className="text-white/40 text-sm leading-relaxed max-w-[240px] md:text-right"
-        >
-          Discover a portfolio where creativity meets impact, shaping
-          industries with bold, innovative designs.
-        </p>
       </div>
 
       {/* 3-column grid */}
