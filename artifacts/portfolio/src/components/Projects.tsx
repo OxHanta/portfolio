@@ -46,7 +46,7 @@ function ProjectCard({ project }: { project: typeof PROJECTS[number] }) {
       transition={{ duration: 0.6, ease: [0.25, 0, 0, 1] }}
     >
       {/* Image container */}
-      <div className="relative overflow-hidden bg-[#1a1a1a]" style={{ aspectRatio: "4/3" }}>
+      <div className="relative overflow-hidden bg-[#1a1a1a]" style={{ aspectRatio: "4/3", borderRadius: "18px" }}>
         <motion.img
           src={`${import.meta.env.BASE_URL}images/${project.img}`}
           alt={project.title}
@@ -139,8 +139,8 @@ export function Projects() {
         </p>
       </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14">
+      {/* Grid — 2 columns, 2 rows */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
         {PROJECTS.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
