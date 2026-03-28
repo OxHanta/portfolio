@@ -9,22 +9,25 @@ import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Ticker } from "@/components/Ticker";
 import { IntroAnimation } from "@/components/IntroAnimation";
+import { CursorProvider } from "@/context/CursorContext";
 
 export default function Home() {
   const [introDone, setIntroDone] = useState(false);
 
   return (
-    <main className="relative bg-white min-h-screen">
-      {!introDone && <IntroAnimation onComplete={() => setIntroDone(true)} />}
-      <CustomCursor />
-      <Navbar />
-      <Hero />
-      <Ticker />
-      <About />
-      <Projects />
-      <Testimonials />
-      <Contact />
-      <Footer />
-    </main>
+    <CursorProvider>
+      <main className="relative bg-white min-h-screen">
+        {!introDone && <IntroAnimation onComplete={() => setIntroDone(true)} />}
+        <CustomCursor />
+        <Navbar />
+        <Hero />
+        <Ticker />
+        <About />
+        <Projects />
+        <Testimonials />
+        <Contact />
+        <Footer />
+      </main>
+    </CursorProvider>
   );
 }

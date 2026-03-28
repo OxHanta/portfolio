@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { useCursor } from "@/context/CursorContext";
 
 const PROJECTS = [
   {
@@ -33,51 +33,30 @@ const PROJECTS = [
 ];
 
 function ProjectCard({ project }: { project: typeof PROJECTS[number] }) {
-  const [hovered, setHovered] = useState(false);
+  const { setLabel } = useCursor();
 
   return (
     <motion.div
-      className="flex flex-col gap-4 cursor-pointer"
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
+      className="flex flex-col gap-4 cursor-none"
+      onHoverStart={() => setLabel("View Case")}
+      onHoverEnd={() => setLabel("")}
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: [0.25, 0, 0, 1] }}
     >
       {/* Image container */}
-      <div className="relative overflow-hidden bg-[#1a1a1a]" style={{ aspectRatio: "4/3", borderRadius: "18px" }}>
+      <div
+        className="relative overflow-hidden bg-[#1a1a1a]"
+        style={{ aspectRatio: "4/3", borderRadius: "18px" }}
+      >
         <motion.img
           src={`${import.meta.env.BASE_URL}images/${project.img}`}
           alt={project.title}
           className="w-full h-full object-cover"
-          animate={{ scale: hovered ? 1.04 : 1 }}
+          whileHover={{ scale: 1.04 }}
           transition={{ duration: 0.5, ease: [0.25, 0, 0, 1] }}
         />
-
-        {/* View case overlay */}
-        <AnimatePresence>
-          {hovered && (
-            <motion.div
-              className="absolute inset-0 flex items-center justify-center bg-black/40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              <motion.span
-                className="px-5 py-2.5 bg-white text-black text-[11px] uppercase tracking-widest font-semibold"
-                style={{ fontFamily: "'DM Mono', monospace" }}
-                initial={{ scale: 0.88, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.88, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                View Case
-              </motion.span>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       {/* Meta row */}
