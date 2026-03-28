@@ -139,11 +139,20 @@ export function Projects() {
         </p>
       </div>
 
-      {/* Grid — 2 columns, 2 rows */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
+      {/* Asymmetric grid — mobile: 1 col; md+: 5 cols with [2|3] / [3|2] rows */}
+      <div className="grid gap-4 md:gap-5 grid-cols-1 md:grid-cols-5">
+        {PROJECTS.map((project, i) => {
+          const colSpan =
+            i === 0 ? "md:col-span-2" :
+            i === 1 ? "md:col-span-3" :
+            i === 2 ? "md:col-span-3" :
+                      "md:col-span-2";
+          return (
+            <div key={project.id} className={colSpan}>
+              <ProjectCard project={project} />
+            </div>
+          );
+        })}
       </div>
     </section>
   );
