@@ -60,14 +60,28 @@ export function IntroAnimation({ onComplete }: { onComplete: () => void }) {
       className="fixed inset-0 z-[200] bg-[#0D0D0D] flex flex-col items-center justify-center"
       animate={curtain}
     >
-      {/* Brand name */}
+      {/* Tagline — each word staggers in */}
       <motion.h1
-        style={{ fontFamily: "'Gluten', cursive" }}
-        className="text-white text-6xl md:text-8xl font-black leading-none tracking-tight"
+        style={{ fontFamily: "'Inter Tight', sans-serif" }}
+        className="text-white text-5xl md:text-7xl font-bold leading-none tracking-tight text-center"
         initial={{ opacity: 0, y: 20 }}
         animate={nameControls}
       >
-        MALIK
+        {["Design.", "Motion.", "Reality."].map((word, i) => (
+          <motion.span
+            key={word}
+            className="inline-block mr-[0.25em] last:mr-0"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut", delay: i * 0.15 }}
+          >
+            {i === 2 ? (
+              <span className="text-[#FF442B]">{word}</span>
+            ) : (
+              word
+            )}
+          </motion.span>
+        ))}
       </motion.h1>
 
       {/* Counter */}
