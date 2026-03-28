@@ -140,7 +140,7 @@ export function Projects() {
         style={{ fontFamily: "'Inter Tight', sans-serif" }}
         className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-14 md:mb-16"
       >
-        Work that<br />Speaks Louder
+        Proof of Work
       </h2>
 
       {/* Row 1 — 3 cards, drifts left */}
