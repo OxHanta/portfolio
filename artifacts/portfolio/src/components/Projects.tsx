@@ -108,20 +108,26 @@ export function Projects() {
         Projects
       </p>
 
-      <div className="mb-14 md:mb-16" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
-        <motion.div style={{ x: leftX }} className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
-          Work that
-        </motion.div>
-        <motion.div style={{ x: rightX }} className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
-          Speaks Louder
-        </motion.div>
-      </div>
+      <h2
+        style={{ fontFamily: "'Inter Tight', sans-serif" }}
+        className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-14 md:mb-16"
+      >
+        Work that<br />Speaks Louder
+      </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {PROJECTS.map((project) => (
+      {/* Row 1 — drifts left */}
+      <motion.div style={{ x: leftX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+        {PROJECTS.slice(0, 3).map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
-      </div>
+      </motion.div>
+
+      {/* Row 2 — drifts right */}
+      <motion.div style={{ x: rightX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {PROJECTS.slice(3).map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </motion.div>
     </section>
   );
 }
