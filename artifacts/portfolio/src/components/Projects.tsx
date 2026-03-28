@@ -135,28 +135,22 @@ export function Projects() {
       <p className="absolute top-4 left-6 md:left-10 font-['DM_Mono'] text-[11px] uppercase tracking-widest text-[#FF442B]">
         Projects
       </p>
-
       <h2
         style={{ fontFamily: "'Inter Tight', sans-serif" }}
         className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-14 md:mb-16"
-      >
-        Proof of Work
-      </h2>
-
+      >Proof ofWork</h2>
       {/* Row 1 — 3 cards, drifts left */}
       <motion.div style={{ x: leftX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
         {PROJECTS.slice(0, 3).map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </motion.div>
-
       {/* Row 2 — 3 cards, drifts right */}
       <motion.div style={{ x: rightX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
         {PROJECTS.slice(3, 6).map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </motion.div>
-
       {/* Row 3 — remaining cards, drifts left */}
       <motion.div style={{ x: leftX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {PROJECTS.slice(6).map((project) => (
