@@ -211,13 +211,13 @@ export function Hero() {
         {(isMobile ? mobileTapped : malikHovered) && (
           <>
             {(isMobile ? ([
-              // Mobile: smaller, positioned to avoid off-screen
+              // Mobile: 2 above text, 3 below — all fitted within 390px screen
               // [src,          w,   h,    left,   top,    tX,     tY,      initRot, persp, delay]
-              ["malik-2.png", 108, 116, "3%",   "7%",   "0%",   "0%",    -22,     700,   0    ],
-              ["malik-1.png", 105, 113, "58%",  "5%",   "0%",   "0%",     18,     900,   0.07 ],
-              ["malik-3.png", 105, 113, "28%",  "68%",  "-50%", "0%",    -16,     800,   0.12 ],
-              ["malik-5.png", 105, 113, "3%",   "62%",  "0%",   "0%",     20,     850,   0.17 ],
-              ["malik-6.png", 105, 113, "58%",  "58%",  "0%",   "0%",    -18,     800,   0.22 ],
+              ["malik-2.png", 108, 116, "2%",   "24%",  "0%",   "0%",    -20,     700,   0    ],
+              ["malik-1.png", 105, 113, "57%",  "20%",  "0%",   "0%",     18,     900,   0.07 ],
+              ["malik-5.png", 105, 113, "2%",   "58%",  "0%",   "0%",     20,     850,   0.12 ],
+              ["malik-6.png", 105, 113, "57%",  "58%",  "0%",   "0%",    -18,     800,   0.17 ],
+              ["malik-3.png", 105, 113, "30%",  "70%",  "-50%", "0%",    -16,     800,   0.22 ],
             ] as const) : ([
               // Desktop: full size
               // [src,          w,   h,   left,   top,    tX,      tY,      initRot, persp, delay]
