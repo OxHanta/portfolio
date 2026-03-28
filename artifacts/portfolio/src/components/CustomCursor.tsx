@@ -68,7 +68,7 @@ export function CustomCursor() {
           y: liquidY,
           translateX: "-50%",
           translateY: "-50%",
-          backgroundColor: "#ffffff",
+          backgroundColor: "#ff4c29",
           mixBlendMode: "difference",
           borderRadius: BLOB_SHAPES[blobIndex],
         }}
@@ -96,7 +96,7 @@ export function CustomCursor() {
           y: mouseY,
           translateX: "-50%",
           translateY: "-50%",
-          backgroundColor: "#ffffff",
+          backgroundColor: "#ff4c29",
           mixBlendMode: "difference",
           width: 6,
           height: 6,
