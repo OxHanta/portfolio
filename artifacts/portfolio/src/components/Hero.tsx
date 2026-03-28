@@ -72,9 +72,6 @@ export function Hero() {
   const rawRow2X = useTransform(scrollYProgress, [0, 1], [0, 160]);
   const row2X = useSpring(rawRow2X, { stiffness: 80, damping: 20 });
 
-  // Bottom meta fades out as you scroll
-  const metaOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-
   // Mouse tilt tracking — normalised -1 to +1
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
@@ -256,24 +253,6 @@ export function Hero() {
         )}
       </AnimatePresence>
 
-      {/* Bottom metadata — fades as you scroll */}
-      <motion.div
-        style={{ opacity: metaOpacity }}
-        className="absolute bottom-8 left-0 right-0 flex justify-between px-6 md:px-10 z-10 pointer-events-none"
-      >
-        <span
-          style={{ fontFamily: "'Chivo Mono', monospace" }}
-          className="text-[10px] uppercase tracking-widest text-white/30"
-        >
-          © Malik · 2026
-        </span>
-        <span
-          style={{ fontFamily: "'Chivo Mono', monospace" }}
-          className="text-[10px] uppercase tracking-widest text-white/30"
-        >
-          Scroll ↓
-        </span>
-      </motion.div>
     </section>
   );
 }
