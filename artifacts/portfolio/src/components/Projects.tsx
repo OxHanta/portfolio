@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useCursor } from "@/context/CursorContext";
 
 const PROJECTS = [
@@ -84,21 +85,37 @@ function ProjectCard({ project }: { project: typeof PROJECTS[number] }) {
 }
 
 export function Projects() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // "Work that" drifts left, "Speaks Louder" drifts right — same split as Hero
+  const rawLeft  = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const rawRight = useTransform(scrollYProgress, [0, 1], [0,  120]);
+  const leftX  = useSpring(rawLeft,  { stiffness: 80, damping: 20 });
+  const rightX = useSpring(rawRight, { stiffness: 80, damping: 20 });
+
   return (
     <section
       id="projects"
-      className="relative bg-[#0D0D0D] border-t border-white/10 px-6 md:px-16 py-20 md:py-28"
+      ref={sectionRef}
+      className="relative bg-[#0D0D0D] border-t border-white/10 px-6 md:px-16 py-20 md:py-28 overflow-hidden"
     >
       <p className="absolute top-4 left-6 md:left-10 font-['DM_Mono'] text-[11px] uppercase tracking-widest text-[#FF442B]">
         Projects
       </p>
 
-      <h2
-        style={{ fontFamily: "'Inter Tight', sans-serif" }}
-        className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-14 md:mb-16"
-      >
-        Work that<br />Speaks Louder
-      </h2>
+      <div className="mb-14 md:mb-16" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+        <motion.div style={{ x: leftX }} className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
+          Work that
+        </motion.div>
+        <motion.div style={{ x: rightX }} className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
+          Speaks Louder
+        </motion.div>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {PROJECTS.map((project) => (
