@@ -31,6 +31,34 @@ const PROJECTS = [
     category: "Branding · Website Design",
     img: "project-4.png",
   },
+  {
+    id: 5,
+    title: "Luminary Studio",
+    date: "Feb 2024",
+    category: "Visual Identity · Print",
+    img: "project-2.png",
+  },
+  {
+    id: 6,
+    title: "Drift Collective",
+    date: "Jun 2023",
+    category: "Motion Design · Social",
+    img: "project-3.png",
+  },
+  {
+    id: 7,
+    title: "Apex Wearables",
+    date: "Sep 2023",
+    category: "Product Design · App",
+    img: "project-1.png",
+  },
+  {
+    id: 8,
+    title: "Terrain Maps",
+    date: "Dec 2023",
+    category: "Drone · Aerial Direction",
+    img: "project-4.png",
+  },
 ];
 
 function ProjectCard({ project }: { project: typeof PROJECTS[number] }) {
@@ -115,16 +143,16 @@ export function Projects() {
         Work that<br />Speaks Louder
       </h2>
 
-      {/* Row 1 — drifts left */}
+      {/* Group 1 (projects 1–4) — drifts left */}
       <motion.div style={{ x: leftX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
-        {PROJECTS.slice(0, 3).map((project) => (
+        {PROJECTS.slice(0, 4).map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </motion.div>
 
-      {/* Row 2 — drifts right */}
+      {/* Group 2 (projects 5–8) — drifts right */}
       <motion.div style={{ x: rightX }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {PROJECTS.slice(3).map((project) => (
+        {PROJECTS.slice(4).map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </motion.div>
