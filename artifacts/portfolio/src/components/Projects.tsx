@@ -37,44 +37,58 @@ const PROJECTS = [
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 px-6 md:px-12 bg-white relative z-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="border-t border-border pt-8 mb-16">
-          <p className="font-mono text-sm text-black uppercase tracking-widest">
-            // Projects
-          </p>
-        </div>
+    <section id="projects" className="relative bg-[#0D0D0D] py-24 px-6 md:px-16">
+      <p className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-[#FF442B] mb-16">
+        // Projects
+      </p>
 
-        <div className="flex flex-col gap-24">
-          {PROJECTS.map((project, idx) => (
+      <div className="max-w-6xl mx-auto flex flex-col">
+        {PROJECTS.map((project, idx) => {
+          const flip = idx % 2 === 1;
+          return (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="flex flex-col lg:flex-row gap-12 items-center group cursor-pointer"
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className={`flex flex-col ${flip ? "lg:flex-row-reverse" : "lg:flex-row"} gap-10 items-center border-t border-white/10 py-16 group`}
             >
-              <div className="w-full lg:w-7/12 overflow-hidden bg-[#f5f5f5] aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3]">
+              {/* Image */}
+              <div className="w-full lg:w-3/5 overflow-hidden bg-[#1a1a1a] aspect-video">
                 <img
                   src={`${import.meta.env.BASE_URL}images/${project.img}`}
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="w-full lg:w-5/12 flex flex-col justify-center">
-                <span className="font-mono text-sm text-muted-foreground mb-4">({project.year})</span>
-                <h3 className="text-4xl md:text-5xl font-display font-bold text-black mb-6 group-hover:text-primary transition-colors">
+
+              {/* Text */}
+              <div className={`w-full lg:w-2/5 flex flex-col justify-center ${flip ? "lg:pr-10" : "lg:pl-4"}`}>
+                <span
+                  style={{ fontFamily: "'DM Mono', monospace" }}
+                  className="text-[11px] uppercase tracking-widest text-white/30 mb-4"
+                >
+                  ({project.year})
+                </span>
+                <h3
+                  style={{ fontFamily: "'Inter Tight', sans-serif" }}
+                  className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight group-hover:text-[#FF442B] transition-colors duration-300"
+                >
                   {project.title}
                 </h3>
-                <p className="text-lg text-muted-foreground font-sans mb-8">
+                <p
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  className="text-white/50 text-base leading-relaxed mb-8"
+                >
                   {project.desc}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-4 py-2 bg-black text-white text-xs font-mono uppercase tracking-wider"
+                      style={{ fontFamily: "'DM Mono', monospace" }}
+                      className="px-3 py-1.5 border border-white/15 text-white/50 text-[10px] uppercase tracking-widest"
                     >
                       {tag}
                     </span>
@@ -82,8 +96,8 @@ export function Projects() {
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

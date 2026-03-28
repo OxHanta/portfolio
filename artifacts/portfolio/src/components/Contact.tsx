@@ -17,128 +17,152 @@ type FormValues = z.infer<typeof formSchema>;
 export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  
+
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
-    resolver: zodResolver(formSchema)
+    resolver: zodResolver(formSchema),
   });
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1500));
     console.log("Form Submitted:", data);
-    
     toast({
       title: "Message Sent",
       description: "Thank you for reaching out. I'll get back to you soon.",
     });
-    
     reset();
     setIsSubmitting(false);
   };
 
   return (
-    <section id="contact" className="py-24 px-6 md:px-12 bg-white relative border-t border-border">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
-        
-        <motion.div 
+    <section id="contact" className="relative bg-[#0D0D0D] py-24 px-6 md:px-16 border-t border-white/10">
+      <p className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-[#FF442B] mb-16">
+        // Contact
+      </p>
+
+      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16">
+
+        {/* Left — info */}
+        <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           className="w-full lg:w-5/12"
         >
-          <div className="border-t border-border pt-8 mb-12">
-            <p className="font-mono text-sm text-black uppercase tracking-widest">
-              // Contact
-            </p>
-          </div>
-          
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-black mb-8">
-            Let's work together.
+          <h2
+            style={{ fontFamily: "'Inter Tight', sans-serif" }}
+            className="text-4xl md:text-6xl font-bold text-white mb-8 leading-tight"
+          >
+            Let's work<br />together.
           </h2>
-          <p className="text-lg text-muted-foreground font-sans mb-12">
+          <p
+            style={{ fontFamily: "'Inter', sans-serif" }}
+            className="text-white/50 text-base leading-relaxed mb-12"
+          >
             I'm currently available for new projects. Let's discuss how we can build something great together.
           </p>
 
-          <div className="space-y-6">
+          <div className="space-y-7">
             <div>
-              <h4 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">Email</h4>
-              <a href="mailto:hello@alexdesign.com" className="text-xl font-medium text-black hover:text-primary transition-colors">
-                hello@alexdesign.com
+              <p style={{ fontFamily: "'DM Mono', monospace" }} className="text-[10px] uppercase tracking-widest text-white/30 mb-2">
+                Email
+              </p>
+              <a
+                href="mailto:braimohmalik@gmail.com"
+                style={{ fontFamily: "'Inter Tight', sans-serif" }}
+                className="text-lg font-medium text-white hover:text-[#FF442B] transition-colors"
+              >
+                braimohmalik@gmail.com
               </a>
             </div>
             <div>
-              <h4 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">Location</h4>
-              <p className="text-xl font-medium text-black">New York, NY</p>
+              <p style={{ fontFamily: "'DM Mono', monospace" }} className="text-[10px] uppercase tracking-widest text-white/30 mb-2">
+                Location
+              </p>
+              <p style={{ fontFamily: "'Inter Tight', sans-serif" }} className="text-lg font-medium text-white">
+                Lagos, Nigeria
+              </p>
             </div>
           </div>
         </motion.div>
 
-        <motion.div 
+        {/* Right — form */}
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="w-full lg:w-7/12"
         >
-          <div className="bg-[#f9f9f9] p-8 md:p-12">
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-2">
-                  <label className="text-xs uppercase font-mono tracking-widest text-black">Name</label>
-                  <input 
-                    {...register("name")}
-                    className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors rounded-none placeholder:text-muted-foreground"
-                    placeholder="John Doe"
-                  />
-                  {errors.name && <span className="text-red-500 text-xs">{errors.name.message}</span>}
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-xs uppercase font-mono tracking-widest text-black">Email</label>
-                  <input 
-                    {...register("email")}
-                    className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors rounded-none placeholder:text-muted-foreground"
-                    placeholder="john@example.com"
-                  />
-                  {errors.email && <span className="text-red-500 text-xs">{errors.email.message}</span>}
-                </div>
-              </div>
-
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-2">
-                <label className="text-xs uppercase font-mono tracking-widest text-black">Subject</label>
-                <select 
-                  {...register("subject")}
-                  className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors rounded-none appearance-none cursor-pointer"
-                >
-                  <option value="" disabled>Select a subject</option>
-                  <option value="website">Website Design</option>
-                  <option value="branding">Branding</option>
-                  <option value="app">Application Design</option>
-                  <option value="other">Other</option>
-                </select>
-                {errors.subject && <span className="text-red-500 text-xs">{errors.subject.message}</span>}
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-xs uppercase font-mono tracking-widest text-black">Message</label>
-                <textarea 
-                  {...register("message")}
-                  rows={4}
-                  className="w-full bg-transparent border-b border-black pb-4 text-black focus:outline-none focus:border-primary transition-colors resize-none rounded-none placeholder:text-muted-foreground"
-                  placeholder="Tell me about your project..."
+                <label style={{ fontFamily: "'DM Mono', monospace" }} className="text-[10px] uppercase tracking-widest text-white/40">
+                  Name
+                </label>
+                <input
+                  {...register("name")}
+                  className="w-full bg-transparent border-b border-white/15 pb-4 text-white focus:outline-none focus:border-[#FF442B] transition-colors placeholder:text-white/20"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  placeholder="Your name"
                 />
-                {errors.message && <span className="text-red-500 text-xs">{errors.message.message}</span>}
+                {errors.name && <span className="text-[#FF442B] text-xs">{errors.name.message}</span>}
               </div>
 
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="w-full py-5 bg-black text-white font-mono font-bold tracking-widest uppercase flex items-center justify-center hover:bg-primary transition-colors disabled:opacity-50"
+              <div className="space-y-2">
+                <label style={{ fontFamily: "'DM Mono', monospace" }} className="text-[10px] uppercase tracking-widest text-white/40">
+                  Email
+                </label>
+                <input
+                  {...register("email")}
+                  className="w-full bg-transparent border-b border-white/15 pb-4 text-white focus:outline-none focus:border-[#FF442B] transition-colors placeholder:text-white/20"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  placeholder="your@email.com"
+                />
+                {errors.email && <span className="text-[#FF442B] text-xs">{errors.email.message}</span>}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label style={{ fontFamily: "'DM Mono', monospace" }} className="text-[10px] uppercase tracking-widest text-white/40">
+                Subject
+              </label>
+              <select
+                {...register("subject")}
+                className="w-full bg-transparent border-b border-white/15 pb-4 text-white/60 focus:outline-none focus:border-[#FF442B] transition-colors appearance-none cursor-pointer"
+                style={{ fontFamily: "'Inter', sans-serif", backgroundColor: "transparent" }}
               >
-                {isSubmitting ? "Sending..." : "Submit"}
-              </button>
-            </form>
-          </div>
+                <option value="" disabled style={{ background: "#0D0D0D" }}>Select a subject</option>
+                <option value="design" style={{ background: "#0D0D0D" }}>Design</option>
+                <option value="motion" style={{ background: "#0D0D0D" }}>Motion & Video</option>
+                <option value="branding" style={{ background: "#0D0D0D" }}>Branding</option>
+                <option value="other" style={{ background: "#0D0D0D" }}>Other</option>
+              </select>
+              {errors.subject && <span className="text-[#FF442B] text-xs">{errors.subject.message}</span>}
+            </div>
+
+            <div className="space-y-2">
+              <label style={{ fontFamily: "'DM Mono', monospace" }} className="text-[10px] uppercase tracking-widest text-white/40">
+                Message
+              </label>
+              <textarea
+                {...register("message")}
+                rows={4}
+                className="w-full bg-transparent border-b border-white/15 pb-4 text-white focus:outline-none focus:border-[#FF442B] transition-colors resize-none placeholder:text-white/20"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+                placeholder="Tell me about your project..."
+              />
+              {errors.message && <span className="text-[#FF442B] text-xs">{errors.message.message}</span>}
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              style={{ fontFamily: "'DM Mono', monospace" }}
+              className="w-full py-5 bg-white/5 border border-white/15 text-white text-[11px] uppercase tracking-widest flex items-center justify-center hover:bg-[#FF442B] hover:border-[#FF442B] transition-all duration-300 disabled:opacity-40"
+            >
+              {isSubmitting ? "Sending..." : "Send Message"}
+            </button>
+          </form>
         </motion.div>
 
       </div>

@@ -5,19 +5,19 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 const TESTIMONIALS = [
   {
     id: 1,
-    quote: "Alex transformed our brand identity completely. The new design language perfectly captures our vision and has significantly improved our user engagement.",
+    quote: "Malik transformed our brand identity completely. The new design language perfectly captures our vision and has significantly improved our user engagement.",
     author: "Maya Lopez",
     title: "CEO, Fundwizz",
   },
   {
     id: 2,
-    quote: "Working with Alex was a seamless experience. His attention to detail and strategic approach helped us launch our product weeks ahead of schedule.",
+    quote: "Working with Malik was a seamless experience. His attention to detail and strategic approach helped us launch our product weeks ahead of schedule.",
     author: "David Chen",
     title: "Founder, TechFlow",
   },
   {
     id: 3,
-    quote: "An exceptional designer who truly understands how to balance aesthetic beauty with functional usability. I highly recommend Alex for any digital project.",
+    quote: "An exceptional creative who truly understands how to balance aesthetic beauty with functional usability. I highly recommend Malik for any digital project.",
     author: "Sarah Jenkins",
     title: "Marketing Director, Horizon",
   },
@@ -30,69 +30,80 @@ export function Testimonials() {
   const prev = () => setCurrent((c) => (c - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-white relative z-10 border-t border-border">
-      <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-        
-        <div className="mb-12 font-mono text-sm text-black">
-          {String(current + 1).padStart(2, '0')} / {String(TESTIMONIALS.length).padStart(2, '0')}
-        </div>
+    <section className="relative bg-[#0C0C0C] py-24 px-6 md:px-16 border-t border-white/10">
+      <p className="font-['DM_Mono'] text-[11px] uppercase tracking-widest text-[#FF442B] mb-16">
+        // Reviews
+      </p>
 
-        <div className="min-h-[200px] flex items-center justify-center mb-12">
+      <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
+
+        {/* Counter */}
+        <span
+          style={{ fontFamily: "'DM Mono', monospace" }}
+          className="text-[11px] uppercase tracking-widest text-white/25 mb-10"
+        >
+          {String(current + 1).padStart(2, "0")} / {String(TESTIMONIALS.length).padStart(2, "0")}
+        </span>
+
+        {/* Quote */}
+        <div className="min-h-[220px] flex items-center justify-center mb-12">
           <AnimatePresence mode="wait">
-            <motion.div
+            <motion.blockquote
               key={current}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              style={{ fontFamily: "'Inter Tight', sans-serif" }}
+              className="text-2xl md:text-4xl font-medium italic text-white leading-snug"
             >
-              <h3 className="text-2xl md:text-4xl lg:text-5xl font-display font-medium italic text-black leading-tight">
-                "{TESTIMONIALS[current].quote}"
-              </h3>
-            </motion.div>
+              "{TESTIMONIALS[current].quote}"
+            </motion.blockquote>
           </AnimatePresence>
         </div>
 
+        {/* Author */}
         <div className="mb-12">
-          <p className="font-mono text-lg text-black font-bold mb-1">
-            // {TESTIMONIALS[current].author}
+          <p
+            style={{ fontFamily: "'DM Mono', monospace" }}
+            className="text-sm uppercase tracking-widest text-white font-bold mb-1"
+          >
+            {TESTIMONIALS[current].author}
           </p>
-          <p className="text-muted-foreground font-sans">
+          <p
+            style={{ fontFamily: "'Inter', sans-serif" }}
+            className="text-white/40 text-sm"
+          >
             {TESTIMONIALS[current].title}
           </p>
         </div>
 
+        {/* Navigation */}
         <div className="flex items-center gap-6">
-          <button 
+          <button
             onClick={prev}
-            className="w-12 h-12 rounded-full border border-black flex items-center justify-center text-black hover:bg-black hover:text-white transition-colors"
+            className="w-11 h-11 border border-white/20 flex items-center justify-center text-white/50 hover:border-[#FF442B] hover:text-[#FF442B] transition-colors"
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={18} />
           </button>
-          
-          <div className="flex gap-4">
+
+          <div className="flex gap-2">
             {TESTIMONIALS.map((_, i) => (
-              <button 
+              <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`w-12 h-12 rounded-full overflow-hidden border-2 transition-all ${
-                  i === current ? 'border-primary scale-110' : 'border-transparent opacity-50 hover:opacity-100'
+                className={`h-[2px] transition-all duration-300 ${
+                  i === current ? "w-8 bg-[#FF442B]" : "w-4 bg-white/20"
                 }`}
-              >
-                <img 
-                  src={`${import.meta.env.BASE_URL}images/profile.png`} 
-                  alt="Profile" 
-                  className="w-full h-full object-cover grayscale"
-                />
-              </button>
+              />
             ))}
           </div>
 
-          <button 
+          <button
             onClick={next}
-            className="w-12 h-12 rounded-full border border-black flex items-center justify-center text-black hover:bg-black hover:text-white transition-colors"
+            className="w-11 h-11 border border-white/20 flex items-center justify-center text-white/50 hover:border-[#FF442B] hover:text-[#FF442B] transition-colors"
           >
-            <ArrowRight size={20} />
+            <ArrowRight size={18} />
           </button>
         </div>
 
