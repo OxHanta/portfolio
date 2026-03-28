@@ -52,6 +52,7 @@ function useScramble(target: string) {
 
 export function Hero() {
   const [malikHovered, setMalikHovered] = useState(false);
+  const [mobileTapped, setMobileTapped] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
   const scrambled = useScramble(CYCLING_WORDS[wordIndex]);
@@ -105,6 +106,13 @@ export function Hero() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  // Auto-dismiss mobile photos after 5s
+  useEffect(() => {
+    if (!mobileTapped) return;
+    const t = setTimeout(() => setMobileTapped(false), 5000);
+    return () => clearTimeout(t);
+  }, [mobileTapped]);
+
   return (
     <section
       ref={sectionRef}
@@ -138,9 +146,10 @@ export function Hero() {
 
           <span
             style={{ fontFamily: "'Gluten', cursive" }}
-            className="relative text-4xl md:text-5xl xl:text-6xl text-white font-black leading-none cursor-default"
-            onMouseEnter={() => setMalikHovered(true)}
-            onMouseLeave={() => setMalikHovered(false)}
+            className="relative text-4xl md:text-5xl xl:text-6xl text-white font-black leading-none cursor-default select-none"
+            onMouseEnter={() => !isMobile && setMalikHovered(true)}
+            onMouseLeave={() => !isMobile && setMalikHovered(false)}
+            onClick={() => isMobile && setMobileTapped(v => !v)}
           >
             I'm Malik
             <sup
@@ -197,18 +206,27 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Hover photos — desktop only, 5 images pop in with spring rotation */}
+      {/* Photos — hover on desktop, tap on mobile */}
       <AnimatePresence>
-        {!isMobile && malikHovered && (
+        {(isMobile ? mobileTapped : malikHovered) && (
           <>
-            {([
+            {(isMobile ? ([
+              // Mobile: smaller, positioned to avoid off-screen
+              // [src,          w,   h,    left,   top,    tX,     tY,      initRot, persp, delay]
+              ["malik-2.png", 108, 116, "3%",   "7%",   "0%",   "0%",    -22,     700,   0    ],
+              ["malik-1.png", 105, 113, "58%",  "5%",   "0%",   "0%",     18,     900,   0.07 ],
+              ["malik-3.png", 105, 113, "28%",  "68%",  "-50%", "0%",    -16,     800,   0.12 ],
+              ["malik-5.png", 105, 113, "3%",   "62%",  "0%",   "0%",     20,     850,   0.17 ],
+              ["malik-6.png", 105, 113, "58%",  "58%",  "0%",   "0%",    -18,     800,   0.22 ],
+            ] as const) : ([
+              // Desktop: full size
               // [src,          w,   h,   left,   top,    tX,      tY,      initRot, persp, delay]
               ["malik-2.png", 155, 168, "8%",   "44%",  "0%",   "-50%",   -22,     700,   0    ],
               ["malik-1.png", 150, 162, "52%",  "14%",  "-50%", "0%",      18,     900,   0.07 ],
               ["malik-3.png", 150, 162, "52%",  "74%",  "-50%", "0%",     -16,     800,   0.12 ],
               ["malik-5.png", 148, 160, "9%",   "74%",  "0%",   "0%",      20,     850,   0.17 ],
               ["malik-6.png", 148, 160, "88%",  "48%",  "-50%", "-50%",   -18,     800,   0.22 ],
-            ] as const).map(([src, w, h, left, top, tX, tY, initRot, persp, delay]) => (
+            ] as const)).map(([src, w, h, left, top, tX, tY, initRot, persp, delay]) => (
               <motion.img
                 key={src}
                 src={`${import.meta.env.BASE_URL}images/${src}`}
