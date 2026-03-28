@@ -95,9 +95,7 @@ export function Projects() {
           <p
             style={{ fontFamily: "'DM Mono', monospace" }}
             className="text-[#FF442B] text-[11px] uppercase tracking-widest mb-5"
-          >
-            // Selected Work
-          </p>
+          >Selected Work</p>
           <h2
             style={{ fontFamily: "'Inter Tight', sans-serif" }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight"
@@ -107,7 +105,6 @@ export function Projects() {
         </div>
 
       </div>
-
       {/* 3-column grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {PROJECTS.map((project) => (
