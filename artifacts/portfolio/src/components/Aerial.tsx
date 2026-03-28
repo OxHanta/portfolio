@@ -1,5 +1,14 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+  wrap,
+} from "framer-motion";
 import { useCursor } from "@/context/CursorContext";
 
 const PHOTOS = [
@@ -11,41 +20,36 @@ const PHOTOS = [
   { id: 6, aspect: "aspect-[4/3]",   w: 290 },
 ];
 
-function AerialPhoto({ photo }: { photo: (typeof PHOTOS)[number] }) {
-  const { setLabel } = useCursor();
-
-  return (
-    <div
-      style={{ width: photo.w, flexShrink: 0 }}
-      className={`relative ${photo.aspect} bg-[#161616] overflow-hidden cursor-none`}
-      onMouseEnter={() => setLabel("View Shot")}
-      onMouseLeave={() => setLabel("")}
-    >
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span
-          className="font-['DM_Mono'] text-[10px] uppercase tracking-widest text-white/20"
-          style={{ letterSpacing: "0.15em" }}
-        >
-          shot_{String(photo.id).padStart(2, "0")}.jpg
-        </span>
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 pointer-events-none" />
-    </div>
-  );
-}
+// 4 copies for seamless wrap
+const STRIP = [...PHOTOS, ...PHOTOS, ...PHOTOS, ...PHOTOS];
 
 export function Aerial() {
   const { setLabel } = useCursor();
   const sectionRef = useRef<HTMLElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
+  const isPaused = useRef(false);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
+  /* ── infinite scroll (same pattern as Ticker) ── */
+  const baseX = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 60, stiffness: 300 });
+  const velocityFactor = useTransform(
+    smoothVelocity,
+    [-2000, 0, 2000],
+    [-3, 0, 3],
+    { clamp: false }
+  );
+
+  // each copy is 25 % of 4× track → wrap between -25 and 0
+  const x = useTransform(baseX, (v) => `${wrap(-25, 0, v)}%`);
+
+  const BASE_SPEED = -0.9; // px-% per second — slower & more cinematic than Ticker
+
+  useAnimationFrame((_t, delta) => {
+    if (isPaused.current) return;
+    const vf = velocityFactor.get();
+    baseX.set(baseX.get() + BASE_SPEED * (delta / 1000) * (1 + vf));
   });
-
-  const rawStrip = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const stripX = useSpring(rawStrip, { stiffness: 65, damping: 16, mass: 0.7 });
 
   return (
     <section
@@ -68,7 +72,7 @@ export function Aerial() {
       </div>
 
       {/* Featured video placeholder */}
-      <div className="px-6 md:px-10 mb-6">
+      <div className="px-6 md:px-10 mb-10">
         <div
           className="relative w-full aspect-video bg-[#111111] overflow-hidden cursor-none"
           onMouseEnter={() => setLabel("Play Reel")}
@@ -92,9 +96,7 @@ export function Aerial() {
                 <path d="M5 3.5L14.5 9L5 14.5V3.5Z" fill="rgba(255,255,255,0.45)" />
               </svg>
             </div>
-            <span
-              className="font-['DM_Mono'] text-[10px] uppercase tracking-widest text-white/25"
-            >
+            <span className="font-['DM_Mono'] text-[10px] uppercase tracking-widest text-white/25">
               aerial_reel.mp4
             </span>
           </div>
@@ -106,27 +108,46 @@ export function Aerial() {
           <span className="absolute bottom-5 right-6 font-['DM_Mono'] text-[10px] uppercase tracking-widest text-white/30">
             4K · 2024
           </span>
-
-          {/* Top right tag */}
           <span className="absolute top-5 right-6 font-['DM_Mono'] text-[10px] uppercase tracking-widest text-[#FF442B]/60">
             Drone Footage
           </span>
         </div>
       </div>
 
-      {/* Horizontal photo strip — parallax drift */}
-      <motion.div
-        ref={stripRef}
-        style={{ x: stripX }}
-        className="flex gap-4 px-6 md:px-10"
-        aria-label="Aerial photo strip"
+      {/* ── Infinite auto-scroll photo strip ── */}
+      <div
+        className="w-full overflow-hidden cursor-none select-none"
+        onMouseEnter={() => {
+          isPaused.current = true;
+          setLabel("View Shot");
+        }}
+        onMouseLeave={() => {
+          isPaused.current = false;
+          setLabel("");
+        }}
       >
-        {PHOTOS.map((photo) => (
-          <AerialPhoto key={photo.id} photo={photo} />
-        ))}
-      </motion.div>
+        <motion.div
+          style={{ x }}
+          className="flex items-stretch gap-4 w-max"
+        >
+          {STRIP.map((photo, i) => (
+            <div
+              key={i}
+              style={{ width: photo.w, flexShrink: 0 }}
+              className={`relative ${photo.aspect} bg-[#161616] overflow-hidden`}
+            >
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-['DM_Mono'] text-[10px] uppercase tracking-widest text-white/20">
+                  shot_{String((photo.id)).padStart(2, "0")}.jpg
+                </span>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 pointer-events-none" />
+            </div>
+          ))}
+        </motion.div>
+      </div>
 
-      {/* Scroll hint */}
+      {/* Strip meta */}
       <div className="px-6 md:px-10 mt-5 flex items-center gap-3">
         <div className="h-px w-8 bg-white/20" />
         <span className="font-['DM_Mono'] text-[10px] uppercase tracking-widest text-white/30">
