@@ -25,7 +25,6 @@ const STRIP = [...PHOTOS, ...PHOTOS, ...PHOTOS, ...PHOTOS];
 
 export function Aerial() {
   const { setLabel } = useCursor();
-  const sectionRef = useRef<HTMLElement>(null);
   const isPaused = useRef(false);
 
   /* ── infinite scroll (same pattern as Ticker) ── */
@@ -52,10 +51,7 @@ export function Aerial() {
   });
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative bg-[#0B0B0B] py-28 overflow-hidden"
-    >
+    <section className="relative bg-[#0B0B0B] py-28 overflow-hidden">
       {/* Section label */}
       <p className="absolute top-4 left-6 md:left-10 font-['DM_Mono'] text-[11px] uppercase tracking-widest text-[#FF442B]">
         // Aerial Direction

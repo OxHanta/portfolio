@@ -25,7 +25,6 @@ export function Contact() {
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    console.log("Form Submitted:", data);
     toast({
       title: "Message Sent",
       description: "Thank you for reaching out. I'll get back to you soon.",
