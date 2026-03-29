@@ -11,13 +11,19 @@ import {
 } from "framer-motion";
 import { useCursor } from "@/context/CursorContext";
 
+const DRONE_IMGS = [
+  "https://images.unsplash.com/photo-1765475467677-579353b25ce0?q=80&w=1074&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1770770155448-8461474b4e7a?q=80&w=1074&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1767915701832-9cd6751fe4ff?q=80&w=627&auto=format&fit=crop",
+];
+
 const PHOTOS = [
-  { id: 1, aspect: "aspect-[16/10]", w: 380 },
-  { id: 2, aspect: "aspect-[4/3]",   w: 280 },
-  { id: 3, aspect: "aspect-[16/10]", w: 420 },
-  { id: 4, aspect: "aspect-[3/2]",   w: 310 },
-  { id: 5, aspect: "aspect-[16/10]", w: 360 },
-  { id: 6, aspect: "aspect-[4/3]",   w: 290 },
+  { id: 1, aspect: "aspect-[16/10]", w: 380, src: DRONE_IMGS[0] },
+  { id: 2, aspect: "aspect-[4/3]",   w: 280, src: DRONE_IMGS[1] },
+  { id: 3, aspect: "aspect-[16/10]", w: 420, src: DRONE_IMGS[2] },
+  { id: 4, aspect: "aspect-[3/2]",   w: 310, src: DRONE_IMGS[0] },
+  { id: 5, aspect: "aspect-[16/10]", w: 360, src: DRONE_IMGS[1] },
+  { id: 6, aspect: "aspect-[4/3]",   w: 290, src: DRONE_IMGS[2] },
 ];
 
 // 4 copies for seamless wrap
@@ -132,11 +138,12 @@ export function Aerial() {
               style={{ width: photo.w, flexShrink: 0 }}
               className={`relative ${photo.aspect} bg-[#161616] overflow-hidden`}
             >
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-['DM_Mono'] text-[10px] uppercase tracking-widest text-white/20">
-                  shot_{String((photo.id)).padStart(2, "0")}.jpg
-                </span>
-              </div>
+              <img
+                src={photo.src}
+                alt={`Aerial shot ${photo.id}`}
+                draggable={false}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 pointer-events-none" />
             </div>
           ))}
